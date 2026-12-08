@@ -204,6 +204,7 @@ footer{margin-top:50px; padding-top:14px; border-top:1px solid var(--rule); font
   .fig svg{width:100%; height:auto; display:block;}
   .fig .cap{font-family:"Helvetica Neue",Arial,sans-serif; font-size:9pt; color:var(--ink-soft); margin-top:4px; text-align:center;}
   .fig-label{font-family:"Helvetica Neue",Arial,sans-serif; fill:var(--ink);}
+  details.warn::before{display:none;}
 </style>
 </head>
 <body>
@@ -219,6 +220,7 @@ footer{margin-top:50px; padding-top:14px; border-top:1px solid var(--rule); font
     <a href="#topic15-2">15.2 · Boolean Algebra &amp; Logic Circuits</a>
     <a href="#topic16-1">16.1 · Operating Systems</a>
     <a href="#topic16-2">16.2 · Translation Software</a>
+    <a href="#topic18-1">18.1 · Artificial Intelligence</a>
     <a href="#topic19-1">19.1 · Algorithms</a>
     <a href="#topic19-2">19.2 · Recursion</a>
   </nav>
@@ -999,23 +1001,73 @@ Journal.Season &larr; Spring</pre>
           <td>Variable size → less internal but more <strong>external fragmentation</strong>.</td>
         </tr>
       </table></div>
+      <h3 class="subtopic">Virtual memory</h3>
+      <span class="priority">high-yield</span>
+      <div class="def box">
+        <span class="label">Definition</span>
+        <strong>Virtual memory</strong> makes RAM look bigger by using secondary storage. A program's data is split into pages. When RAM is full, some pages are moved out to the HDD/SSD and swapped back into RAM when needed. It relies on <strong>demand paging</strong>: a page is only loaded when it's actually used.
+      </div>
+      <div class="fig"><svg viewBox="0 0 620 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow: virtual address goes through the page table; if the page is in RAM the data is read, otherwise a page fault makes the OS load it from disk"><defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--module)"/></marker></defs><rect x="10" y="28" width="120" height="46" rx="6" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="70.0" y="54.6" text-anchor="middle" class="fig-label" style="font-size:10px; font-weight:700"></text><text x="70" y="48" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:400">Program uses a</text><text x="70" y="64" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">virtual address (VA)</text><line x1="130" y1="51" x2="168" y2="51" style="stroke:var(--module); stroke-width:1.6" marker-end="url(#ah3)"/><rect x="170" y="28" width="130" height="46" rx="6" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="235.0" y="54.96" text-anchor="middle" class="fig-label" style="font-size:11px; font-weight:700"></text><text x="235" y="48" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">Page table</text><text x="235" y="64" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:400">VA → physical (PA)</text><line x1="300" y1="51" x2="338" y2="51" style="stroke:var(--module); stroke-width:1.6" marker-end="url(#ah3)"/><polygon points="400,22 460,51 400,80 340,51" style="fill:var(--priority-bg); stroke:var(--accent); stroke-width:1.6"/><text x="400" y="48" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">Page in</text><text x="400" y="62" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">RAM?</text><line x1="460" y1="51" x2="498" y2="51" style="stroke:var(--module); stroke-width:1.6" marker-end="url(#ah3)"/><text x="478" y="44" text-anchor="middle" class="fig-label" style="font-size:10px; font-weight:400; fill:var(--ink-soft)">yes</text><rect x="500" y="28" width="110" height="46" rx="6" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="555.0" y="54.96" text-anchor="middle" class="fig-label" style="font-size:11px; font-weight:700"></text><text x="555" y="48" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">Read RAM at PA</text><text x="555" y="64" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:400">return the data</text><line x1="400" y1="80" x2="400" y2="112" style="stroke:var(--module); stroke-width:1.6" marker-end="url(#ah3)"/><text x="410" y="100" text-anchor="start" class="fig-label" style="font-size:10px; font-weight:400; fill:var(--accent)">no → page fault</text><rect x="320" y="114" width="160" height="46" rx="6" style="fill:var(--priority-bg); stroke:var(--accent); stroke-width:1.6"/><text x="400.0" y="140.96" text-anchor="middle" class="fig-label" style="font-size:11px; font-weight:700"></text><text x="400" y="134" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">OS loads the page from</text><text x="400" y="150" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:400">HDD/SSD (may swap one out)</text><path d="M480,137 L555,137 L555,76" style="stroke:var(--module); stroke-width:1.6; fill:none" marker-end="url(#ah3)"/></svg><div class="cap">A page fault is an interrupt raised by hardware. The page replacement algorithm decides which page leaves RAM to make room.</div></div>
+      <div class="table-wrap"><table class="filetable">
+        <tr><th>Benefits</th><th>Drawbacks</th></tr>
+        <tr>
+          <td>Programs can be larger than physical memory and still run.<br>More efficient multiprogramming, with less I/O spent loading and swapping whole programs.<br>No memory wasted on data that isn't being used.<br>Paging removes external fragmentation (only a little internal fragmentation in the last page).<br>No need to buy more expensive RAM.</td>
+          <td><strong>Disk thrashing</strong>: a high rate of read/write head movement, which can cause premature HDD failure.<br>Processing slows down because more time is spent moving pages.</td>
+        </tr>
+      </table></div>
+      <div class="def box">
+        <span class="label">Disk thrashing and the thrash point</span>
+        Pages are swapped in and out so often that the system spends more time paging than running processes. At the <strong>thrash point</strong>, processes come to a halt because the system is busy paging. To reduce it: install more RAM, run fewer programs at once, or reduce the size of the swap file.
+      </div>
+
+      <h3 class="subtopic">Page replacement</h3>
+      <div class="def box">
+        <span class="label">Page fault</span>
+        A new page is requested but isn't in RAM. A <strong>page fault</strong> (an interrupt raised by hardware) occurs, and the OS replaces one of the existing pages with the new one. Page replacement algorithms aim to <strong>minimise the number of page faults</strong>.
+      </div>
+      <div class="table-wrap"><table class="filetable">
+        <tr><th>Algorithm</th><th>Which page goes out</th><th>Notes</th></tr>
+        <tr><td><strong>FIFO</strong></td><td>The oldest page (uses the "time of entry" in the page table).</td><td>Simple, but the oldest page may still be important and in use. Suffers from <strong>Belady's anomaly</strong>.</td></tr>
+        <tr><td><strong>Optimal (OPR)</strong></td><td>The page that won't be needed for the longest time in the future.</td><td>Fewest page faults and free of Belady's anomaly, but <strong>impossible to implement</strong> (the OS can't see the future). Used as a benchmark in comparison studies.</td></tr>
+        <tr><td><strong>LRU</strong> (least recently used)</td><td>The page not used for the longest time.</td><td>Needs a <strong>linked list</strong> of all pages in memory: most recently used at the front, least recently used at the rear.</td></tr>
+        <tr><td><strong>Clock / second chance</strong></td><td>Pages sit in a <strong>circular queue</strong> with one pointer acting as both head and tail. On a page fault, the page at the pointer is checked: if its R-flag = 0, it's replaced; if R = 1, the flag is cleared and the pointer moves on until it finds R = 0.</td><td>A cheaper approximation of LRU.</td></tr>
+      </table></div>
+      <div class="def box">
+        <span class="label">Belady's anomaly</span>
+        With FIFO, giving a process <strong>more</strong> page frames can sometimes cause <strong>more</strong> page faults. LRU and optimal never do this.
+      </div>
+
+      <h3 class="subtopic">Worked example — end of chapter 16 scheduling</h3>
+      <div class="fig"><svg viewBox="0 0 590 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gantt charts for FCFS, SJF and SRTF with P1 18 ms, P2 4, P3 8, P4 3 arriving at 0, 1, 2, 3"><defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--module)"/></marker></defs><text x="10" y="14" text-anchor="start" class="fig-label" style="font-size:10.5px; font-weight:400">P1 = 18 ms (arrives 0) · P2 = 4 (arrives 1) · P3 = 8 (arrives 2) · P4 = 3 (arrives 3)</text><text x="10" y="46" text-anchor="start" class="fig-label" style="font-size:11px; font-weight:700">FCFS</text><rect x="70" y="26" width="270" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="205.0" y="44.78" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">P1</text><rect x="340" y="26" width="60" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="370.0" y="44.78" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">P2</text><rect x="400" y="26" width="120" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="460.0" y="44.78" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">P3</text><rect x="520" y="26" width="45" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="542.5" y="44.78" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">P4</text><text x="70" y="69" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">0</text><text x="340" y="69" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">18</text><text x="400" y="69" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">22</text><text x="520" y="69" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">30</text><text x="565" y="69" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">33</text><text x="580" y="46" text-anchor="end" class="fig-label" style="font-size:11px; font-weight:700; fill:var(--accent)"></text><text x="10" y="106" text-anchor="start" class="fig-label" style="font-size:11px; font-weight:700">SJF</text><rect x="70" y="86" width="270" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="205.0" y="104.78" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">P1</text><rect x="340" y="86" width="45" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="362.5" y="104.78" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">P4</text><rect x="385" y="86" width="60" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="415.0" y="104.78" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">P2</text><rect x="445" y="86" width="120" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="505.0" y="104.78" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">P3</text><text x="70" y="129" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">0</text><text x="340" y="129" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">18</text><text x="385" y="129" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">21</text><text x="445" y="129" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">25</text><text x="565" y="129" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">33</text><text x="580" y="106" text-anchor="end" class="fig-label" style="font-size:11px; font-weight:700; fill:var(--accent)"></text><text x="10" y="166" text-anchor="start" class="fig-label" style="font-size:11px; font-weight:700">SRTF</text><rect x="70" y="146" width="15" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="77.5" y="164.78" text-anchor="middle" class="fig-label" style="font-size:8px; font-weight:700">P1</text><rect x="85" y="146" width="60" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="115.0" y="164.78" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">P2</text><rect x="145" y="146" width="45" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="167.5" y="164.78" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">P4</text><rect x="190" y="146" width="120" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="250.0" y="164.78" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">P3</text><rect x="310" y="146" width="255" height="30" rx="2" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><text x="437.5" y="164.78" text-anchor="middle" class="fig-label" style="font-size:10.5px; font-weight:700">P1</text><text x="70" y="189" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">0</text><text x="85" y="189" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">1</text><text x="145" y="189" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">5</text><text x="190" y="189" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">8</text><text x="310" y="189" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">16</text><text x="565" y="189" text-anchor="middle" class="fig-label" style="font-size:9px; font-weight:400; fill:var(--ink-soft)">33</text><text x="580" y="166" text-anchor="end" class="fig-label" style="font-size:11px; font-weight:700; fill:var(--accent)"></text></svg><div class="cap">Same four processes, three schedulers. Only SRTF can stop P1 once it has started.</div></div>
+      <div class="table-wrap"><table class="data">
+        <tr><th></th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>Average waiting</th></tr>
+        <tr><td>FCFS</td><td>0</td><td>17</td><td>20</td><td>27</td><td><strong>64 ÷ 4 = 16 ms</strong> ✓</td></tr>
+        <tr><td>SJF</td><td>0</td><td>20</td><td>23</td><td>15</td><td><strong>58 ÷ 4 = 14.5 ms</strong> ✓</td></tr>
+        <tr><td>SRTF</td><td>15</td><td>0</td><td>6</td><td>2</td><td><strong>23 ÷ 4 = 5.75 ms</strong></td></tr>
+      </table></div>
+      <p style="font-size:10pt;">Method (from your notes): waiting time = start time − arrival time, plus any time spent waiting after being pre-empted. Add them up and divide by 4.</p>
+      <details class="warn box">
+        <summary style="cursor:pointer; font-weight:600;">⚠ Corrected — your SRTF answer (6 ms)</summary>
+        You let P4 pre-empt P2 at t = 3. But at t = 3, P2 has only <strong>2 ms left</strong> and P4 needs 3 ms, so P2 keeps running until t = 5. Compare <em>remaining</em> time, not the original burst. Correct waits: P1 15, P2 0, P3 6, P4 2 → <strong>5.75 ms</strong>.
+      </details>
+      <details class="warn box">
+        <summary style="cursor:pointer; font-weight:600;">⚠ Corrected — short answers your teacher marked</summary>
+        Page table extra field: the <strong>time of entry</strong> of a page (not "the amount of time a page is present").<br>
+        The part of the OS that picks the next process: the <strong>low-level scheduler</strong> (not "scheduling algorithm").<br>
+        Scheduling where a process keeps the CPU until it finishes: <strong>non-pre-emptive</strong> (not "blocked").<br>
+        The CPU time a process needs: <strong>burst time</strong> (not "response time").<br>
+        Process never getting the CPU: <strong>starvation</strong>.
+      </details>
+      <div class="example box">
+        <span class="label">Paging vs segmentation in one line each (your answer, checked)</span>
+        Paging: fixed size, internal fragmentation, no defragmentation needed. Segmentation: variable size, external fragmentation, needs defragmentation. ✓
+      </div>
+
       <div class="gap box">
         Not in your notes, but on the syllabus:
         <div class="def box" style="margin-top:8px;">
-          <span class="label">Virtual memory</span>
-          Secondary storage used as an extension of RAM. Only the pages a process needs right now are kept in RAM; the rest wait on disk and are swapped in when needed.
-        </div>
-        <div class="def box">
-          <span class="label">Page replacement</span>
-          When RAM is full and a new page is needed, one page is swapped out. Common rules: <strong>FIFO</strong> (oldest page out — uses "time of entry" in the page table), <strong>LRU</strong> (least recently used out).
-        </div>
-        <div class="def box">
-          <span class="label">Disk thrashing</span>
-          Pages are swapped in and out so often that the system spends more time moving pages than running processes, and performance collapses.
-        </div>
-        <div class="def box">
           <span class="label">Kernel as interrupt handler</span>
-          The kernel handles interrupts (e.g. timer at the end of a time slice, I/O complete). Each interrupt triggers <strong>low-level scheduling</strong>: save the PCB of the current process, then choose which ready process runs next.
+          The kernel handles interrupts (e.g. timer at the end of a time slice, I/O complete, page fault). Each interrupt triggers <strong>low-level scheduling</strong>: save the current process's PCB (context switching), then choose which ready process runs next.
         </div>
       </div>
     </div>
@@ -1036,6 +1088,14 @@ Journal.Season &larr; Spring</pre>
         <summary><span class="label">Self-test</span>Paging or segmentation: which uses fixed-size blocks?</summary>
         <div class="answer">Paging.</div>
       </details>
+      <details class="recall">
+        <summary><span class="label">Self-test</span>Which page replacement algorithm suffers from Belady's anomaly?</summary>
+        <div class="answer">FIFO.</div>
+      </details>
+      <details class="recall">
+        <summary><span class="label">Self-test</span>Why can't optimal page replacement be used in practice?</summary>
+        <div class="answer">It needs to know which pages will be used in the future.</div>
+      </details>
     </div>
   </div>
 
@@ -1046,6 +1106,9 @@ Journal.Season &larr; Spring</pre>
     <details class="quiz-item"><summary>3. FCFS, burst times P1 = 8, P2 = 2, P3 = 4 ms (all arrive at 0). Find the average waiting time.</summary><div class="qanswer">Waits: P1 = 0, P2 = 8, P3 = 10 → (0 + 8 + 10) ÷ 3 = 6 ms. (SJF order P2, P3, P1 would give (0 + 2 + 6) ÷ 3 ≈ 2.67 ms.)</div></details>
     <details class="quiz-item"><summary>4. Explain the difference between pre-emptive and non-pre-emptive scheduling.</summary><div class="qanswer">Pre-emptive: the OS can take the CPU away from a running process (time slice ends, higher priority arrives). Non-pre-emptive: the process keeps the CPU until it finishes or blocks.</div></details>
     <details class="quiz-item"><summary>5. What is disk thrashing?</summary><div class="qanswer">Pages are swapped between RAM and disk so often that the system spends most of its time moving pages instead of running processes.</div></details>
+    <details class="quiz-item"><summary>6. Give two ways to reduce disk thrashing.</summary><div class="qanswer">Any two: install more RAM; run fewer programs at once; reduce the size of the swap file.</div></details>
+    <details class="quiz-item"><summary>7. Describe how the clock (second-chance) algorithm picks a page to replace.</summary><div class="qanswer">Pages sit in a circular queue with one pointer. On a page fault, check the page at the pointer: if R = 0, replace it; if R = 1, set R to 0 and move the pointer on, repeating until a page with R = 0 is found.</div></details>
+    <details class="quiz-item"><summary>8. SRTF: P1 = 6 ms (arrives 0), P2 = 2 ms (arrives 1). Find the average waiting time.</summary><div class="qanswer">At t = 1, P1 has 5 ms left and P2 needs 2, so P2 pre-empts: P1 0–1, P2 1–3, P1 3–8. Waits: P1 = 8 − 0 − 6 = 2, P2 = 0 → 1 ms.</div></details>
   </div>
 </section>
 
@@ -1138,6 +1201,100 @@ Journal.Season &larr; Spring</pre>
     <details class="quiz-item"><summary>3. Evaluate the RPN 6 2 ÷ 3 +.</summary><div class="qanswer">6 ÷ 2 = 3, then 3 + 3 = 6.</div></details>
     <details class="quiz-item"><summary>4. Give two reasons compilers use RPN.</summary><div class="qanswer">No brackets needed; no precedence rules; evaluated left to right with a simple stack.</div></details>
     <details class="quiz-item"><summary>5. Name the four stages of compilation in order.</summary><div class="qanswer">Lexical analysis, syntax analysis, code generation, optimisation.</div></details>
+  </div>
+</section>
+
+<!-- ===================== TOPIC 18 ===================== -->
+<section class="topictitle" id="topic18">
+  <h1 class="topicnum">Topic 18 · Artificial Intelligence</h1>
+  <div class="topicsub">Syllabus 18.1 Artificial Intelligence (AI)</div>
+</section>
+
+<section class="module" id="topic18-1">
+  <h2>18.1 Artificial Intelligence</h2>
+  <div class="cornell">
+    <div class="main">
+      <h3 class="subtopic">AI, machine learning and deep learning</h3>
+      <div class="fig" style="max-width:520px; margin:12px auto;"><svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nested ovals: deep learning inside machine learning inside artificial intelligence"><defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--module)"/></marker></defs><ellipse cx="230" cy="110" rx="220" ry="100" style="fill:var(--formula-bg); stroke:var(--module); stroke-width:1.6"/><ellipse cx="290" cy="125" rx="150" ry="72" style="fill:var(--panel); stroke:var(--module); stroke-width:1.6"/><ellipse cx="335" cy="135" rx="85" ry="44" style="fill:var(--priority-bg); stroke:var(--accent); stroke-width:1.6"/><text x="75" y="100" text-anchor="middle" class="fig-label" style="font-size:12px; font-weight:700">Artificial</text><text x="75" y="116" text-anchor="middle" class="fig-label" style="font-size:12px; font-weight:700">intelligence</text><text x="190" y="120" text-anchor="middle" class="fig-label" style="font-size:12px; font-weight:700">Machine</text><text x="190" y="136" text-anchor="middle" class="fig-label" style="font-size:12px; font-weight:700">learning</text><text x="335" y="132" text-anchor="middle" class="fig-label" style="font-size:12px; font-weight:700">Deep</text><text x="335" y="148" text-anchor="middle" class="fig-label" style="font-size:12px; font-weight:700">learning</text></svg><div class="cap">Each is a category of the one around it. AI: machines that think and act like humans. ML: learns from data without being explicitly programmed. Deep learning: ML using artificial neural networks on huge amounts of data.</div></div>
+      <div class="table-wrap"><table class="keyline">
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td><strong>AI</strong></td><td>Intelligent machines that think and behave like humans.</td></tr>
+        <tr><td><strong>Machine learning</strong></td><td>A subset of AI where algorithms are trained and learn from past experiences and examples, without being explicitly programmed to learn. The system makes predictions or decisions based on previous scenarios.</td></tr>
+        <tr><td><strong>Deep learning</strong></td><td>A subset of ML where machines think in a similar way to humans, handling huge amounts of data using <strong>artificial neural networks</strong>.</td></tr>
+      </table></div>
+
+      <h3 class="subtopic">Categories of AI</h3>
+      <div class="table-wrap"><table class="keyline">
+        <tr><th>Category</th><th>Meaning</th></tr>
+        <tr><td>Narrow AI</td><td>Better than a human at <strong>one specific task</strong> (e.g. a chess engine).</td></tr>
+        <tr><td>General AI</td><td>Similar to a human in <strong>any</strong> intellectual task.</td></tr>
+        <tr><td>Strong AI</td><td>Superior to a human in performance across the board.</td></tr>
+      </table></div>
+
+      <h3 class="subtopic">Machine learning</h3>
+      <ul class="steps">
+        <li>Fast, accurate outcomes thanks to powerful processing.</li>
+        <li>Can manage and analyse large volumes of complex data.</li>
+        <li>Examples: spam detection, search engines refining results, suggestions based on earlier searches.</li>
+      </ul>
+      <div class="def box">
+        <span class="label">Labelled vs unlabelled data</span>
+        <strong>Labelled</strong> data comes with the correct answer attached (e.g. an email already tagged "spam"). ML is trained on labelled data until it can recognise each type of data. <strong>Unlabelled</strong> data has no tag and has to be recognised by the model. New data is analysed by comparing it with what the model already recognises, so it can make informed decisions.
+      </div>
+
+      <h3 class="subtopic">Types of machine learning</h3>
+      <span class="priority">high-yield</span>
+      <div class="table-wrap"><table class="filetable">
+        <tr><th>Type</th><th>How it learns</th><th>Example</th></tr>
+        <tr><td><strong>Supervised</strong></td><td>Trained on <strong>labelled</strong> data: given inputs and the correct outputs. Uses <strong>regression</strong> and <strong>classification</strong>. Results are compared with the expected output; errors mean the model is refined further. Then run on unlabelled data to predict outcomes.</td><td>Sorting emails into relevant / spam without human help.</td></tr>
+        <tr><td><strong>Unsupervised</strong></td><td>Not given the right answers. Finds hidden patterns, similarities and anomalies in <strong>unlabelled</strong> data, e.g. by density estimation and <strong>k-means clustering</strong>.</td><td>Product marketing: grouping customers with similar buying habits.</td></tr>
+        <tr><td><strong>Reinforcement</strong></td><td>Not trained. Learns by <strong>reward and punishment</strong> for its actions, using trial and error to find the action with the best (optimal) outcome.</td><td>Search engines, online games, robotics.</td></tr>
+        <tr><td><strong>Semi-supervised</strong></td><td>A small amount of labelled data plus a large amount of unlabelled data (unlabelled data is much cheaper to get).</td><td>A web crawler classifying web pages into sport, science, finance etc.</td></tr>
+      </table></div>
+
+      <div class="gap box">
+        Not in your notes, but on the syllabus:
+        <div class="def box" style="margin-top:8px;">
+          <span class="label">Graphs in AI: Dijkstra's and A*</span>
+          A graph (nodes joined by weighted edges) can model a map or network. <strong>Dijkstra's algorithm</strong> finds the shortest path from a start node by always expanding the unvisited node with the smallest total distance so far. <strong>A*</strong> does the same but adds a <strong>heuristic</strong> (an estimate of the distance left to the goal), so it explores fewer nodes and is usually faster.
+        </div>
+        <div class="def box">
+          <span class="label">Artificial neural networks</span>
+          Layers of connected nodes: an <strong>input layer</strong>, one or more <strong>hidden layers</strong> and an <strong>output layer</strong>. Each connection has a <strong>weight</strong>. Many hidden layers = deep learning.
+        </div>
+        <div class="def box">
+          <span class="label">Back propagation of errors</span>
+          The network's output is compared with the expected output. The error is sent backwards through the layers and the weights are adjusted to reduce it. Repeating this is how the network learns.
+        </div>
+        <div class="def box">
+          <span class="label">Regression</span>
+          A statistical method used in supervised learning to predict a continuous value from inputs (e.g. predicting a house price from its size).
+        </div>
+      </div>
+    </div>
+    <div class="margin">
+      <details class="recall">
+        <summary><span class="label">Self-test</span>Which type of ML learns by reward and punishment?</summary>
+        <div class="answer">Reinforcement learning.</div>
+      </details>
+      <details class="recall">
+        <summary><span class="label">Self-test</span>Supervised or unsupervised: which uses labelled data?</summary>
+        <div class="answer">Supervised.</div>
+      </details>
+      <details class="recall">
+        <summary><span class="label">Self-test</span>What does A* add to Dijkstra's algorithm?</summary>
+        <div class="answer">A heuristic estimate of the distance left to the goal.</div>
+      </details>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <h4>Quiz — 18.1 Artificial Intelligence</h4>
+    <details class="quiz-item"><summary>1. Explain the difference between machine learning and deep learning.</summary><div class="qanswer">Deep learning is a subset of ML that uses artificial neural networks with many hidden layers to handle huge amounts of data. ML in general learns from data without being explicitly programmed.</div></details>
+    <details class="quiz-item"><summary>2. A shop wants to group customers by buying habits without any pre-set groups. Which type of learning?</summary><div class="qanswer">Unsupervised learning (e.g. k-means clustering on unlabelled data).</div></details>
+    <details class="quiz-item"><summary>3. Why is semi-supervised learning often used for classifying web pages?</summary><div class="qanswer">Labelling millions of pages by hand is expensive; a small labelled set plus lots of cheap unlabelled pages gives good results at lower cost.</div></details>
+    <details class="quiz-item"><summary>4. Describe back propagation.</summary><div class="qanswer">The output is compared with the expected output; the error is passed backwards through the network and the weights are adjusted to reduce it, repeated until the error is small.</div></details>
+    <details class="quiz-item"><summary>5. Give the difference between narrow AI and general AI.</summary><div class="qanswer">Narrow AI outperforms humans at one specific task; general AI matches a human at any intellectual task.</div></details>
   </div>
 </section>
 
