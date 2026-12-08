@@ -830,6 +830,17 @@ Journal.Season &larr; Spring</pre>
         <tr><td>0</td><td>1</td><td>Q = 0 ("Kill to 0")</td></tr>
         <tr><td>1</td><td>1</td><td>toggle (Q changes state)</td></tr>
       </table></div>
+      <p>Why JK beats SR: an SR flip-flop has an invalid input (S = R = 1 for NOR, S = R = 0 for NAND, which is active-low). A JK flip-flop has <strong>no invalid input</strong>. The clock goes into <strong>both</strong> input gates, so nothing changes between pulses, and the feedback from Q and Q̄ turns J = K = 1 into a toggle.</p>
+      <details class="extra box">
+        <summary style="cursor:pointer; font-weight:600;">Gate-level circuits: NAND version and NOR version (tap to open)</summary>
+        <p>A JK flip-flop can be built from NAND <em>or</em> NOR gates, not just NAND. You should be able to recognise and explain these circuits, but 9618 doesn't expect you to draw them from memory.</p>
+        <div class="fig"><img src="assets/jk-flipflop-nand-vs-nor.png" alt="Two JK flip-flop circuits side by side: one built from all NAND gates, one built from AND gates feeding a NOR latch" style="width:100%; height:auto; display:block; border-radius:4px;"><div class="cap">① All NAND: 3-input NANDs (J, CLK, Q̄ and K, CLK, Q) feed a cross-coupled NAND latch. ② AND + NOR: 3-input ANDs (K, CLK, Q and J, CLK, Q̄) feed a cross-coupled NOR latch, the same NOR SR design as above.</div></div>
+        <ul class="steps">
+          <li><strong>Clock</strong>: goes into both input gates, so J and K only have an effect during a clock pulse.</li>
+          <li><strong>Feedback makes the toggle</strong>: the J gate also takes Q̄ and the K gate also takes Q. If Q = 1, only the K side can pass, so it resets. If Q = 0, only the J side can pass, so it sets. With J = K = 1, Q flips every pulse.</li>
+          <li><strong>Why J and K swap sides in ②</strong>: in a NOR latch, R must feed the gate that outputs Q. So K (which resets) goes to the top gate, and J goes to the bottom.</li>
+        </ul>
+      </details>
       <div class="def box">
         <span class="label">Flip-flops as data storage</span>
         Each flip-flop stores <strong>one bit</strong>: one stable state means 1, the other means 0, and it keeps that state even after the input changes. Uses: counters, shift registers, traffic-light controllers (which light is next), digital clocks, computer memory.
