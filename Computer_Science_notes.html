@@ -77,6 +77,16 @@ header .back{
   font-size:9pt; color:var(--module); text-decoration:none; border:1px solid var(--rule);
   padding:3px 10px; border-radius:20px;
 }
+details.tocwrap{margin-top:10px;}
+details.tocwrap > summary{
+  display:inline-flex; align-items:center; gap:6px; cursor:pointer; list-style:none; user-select:none;
+  font-family:"Helvetica Neue",Arial,sans-serif; font-size:9pt; font-weight:600; color:#fff;
+  background:var(--module); padding:4px 12px; border-radius:20px;
+}
+details.tocwrap > summary::-webkit-details-marker{display:none;}
+details.tocwrap > summary::after{content:"\25BE"; font-size:9pt; transition:transform .15s;}
+details.tocwrap:not([open]) > summary::after{transform:rotate(-90deg);}
+details.tocwrap nav.toc{margin-top:8px;}
 nav.toc{ margin-top:12px; display:flex; flex-wrap:wrap; gap:6px 10px; }
 nav.toc a{
   font-family:"Helvetica Neue",Arial,sans-serif; font-size:9pt; color:var(--module);
@@ -212,6 +222,8 @@ footer{margin-top:50px; padding-top:14px; border-top:1px solid var(--rule); font
 <header>
   <h1>Computer Science Notes</h1>
   <div class="subtitle">Cambridge International A Level Computer Science (9618) · organised from class notes, checked against the 9618 syllabus (2027–2029)</div>
+  <details class="tocwrap" id="tocwrap" open>
+  <summary>Topics</summary>
   <nav class="toc">
     <a href="#topic13-1">13.1 · User-Defined Data Types</a>
     <a href="#topic13-2">13.2 · File Organisation &amp; Access</a>
@@ -224,6 +236,7 @@ footer{margin-top:50px; padding-top:14px; border-top:1px solid var(--rule); font
     <a href="#topic19-1">19.1 · Algorithms</a>
     <a href="#topic19-2">19.2 · Recursion</a>
   </nav>
+  </details>
 </header>
 
 <p style="margin-top:18px; font-size:9.5pt; color:var(--ink-soft);">
@@ -1524,8 +1537,13 @@ ENDFUNCTION</pre>
     goTo(t.getBoundingClientRect().top + window.pageYOffset - offset() - 8);
     try{ history.replaceState(null,'','#'+id); }catch(err){}
   });
+  var tw=document.getElementById('tocwrap');
+  if(tw){
+    try{ if(localStorage.getItem('tocOpenCS')==='0') tw.open=false; }catch(e){}
+    tw.addEventListener('toggle',function(){ try{ localStorage.setItem('tocOpenCS', tw.open?'1':'0'); }catch(e){} });
+  }
   if(btn){
-    btn.addEventListener('click',function(){ goTo(0); });
+    btn.addEventListener('click',function(){ if(tw) tw.open=true; goTo(0); });
     function toggle(){ btn.classList.toggle('show', window.pageYOffset>700); }
     window.addEventListener('scroll',toggle,{passive:true}); toggle();
   }
