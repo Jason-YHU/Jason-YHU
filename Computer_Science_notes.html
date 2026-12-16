@@ -233,6 +233,8 @@ footer{margin-top:50px; padding-top:14px; border-top:1px solid var(--rule); font
     <a href="#topic13-1">13.1 · User-Defined Data Types</a>
     <a href="#topic13-2">13.2 · File Organisation &amp; Access</a>
     <a href="#topic13-3">13.3 · Floating-Point Numbers</a>
+    <a href="#topic14-1">14.1 · Protocols</a>
+    <a href="#topic14-2">14.2 · Circuit &amp; Packet Switching</a>
     <a href="#topic15-1">15.1 · Processors &amp; Virtual Machines</a>
     <a href="#topic15-2">15.2 · Boolean Algebra &amp; Logic Circuits</a>
     <a href="#topic16-1">16.1 · Operating Systems</a>
@@ -633,6 +635,259 @@ Journal.Season &larr; Spring</pre>
     <details class="quiz-item"><summary>3. Is 0.0110100 (positive) normalised?</summary><div class="qanswer">No — the digit right after the point must be 1 for a positive number.</div></details>
     <details class="quiz-item"><summary>4. You need to represent much bigger numbers with the same total bit budget. Which field should grow?</summary><div class="qanswer">The exponent (at the cost of precision, since the mantissa would need to shrink).</div></details>
     <details class="quiz-item"><summary>5. A number is too large to fit even with the maximum exponent. What is this called?</summary><div class="qanswer">Overflow.</div></details>
+  </div>
+</section>
+
+<!-- ===================== TOPIC 14 ===================== -->
+<section class="topictitle" id="topic14">
+  <h1 class="topicnum">Topic 14 · Communication and Internet Technologies</h1>
+  <div class="topicsub">Syllabus 14.1 Protocols · 14.2 Circuit switching, packet switching</div>
+</section>
+
+<section class="module" id="topic14-1">
+  <h2>14.1 Protocols</h2>
+  <div class="cornell">
+    <div class="main">
+      <div class="def box">
+        <span class="label">Definition: protocol</span>
+        A <strong>set of rules</strong> that must be followed for successful communication, <strong>agreed by both sender and receiver</strong>. Example: a parity check, where both ends must agree on even or odd parity.
+      </div>
+
+      <h3 class="subtopic">The TCP/IP protocol suite</h3>
+      <span class="priority">high-yield</span>
+      <p>TCP/IP is a <strong>protocol stack</strong>: four layers, each with its own protocols. Each layer only talks to the layer directly above and below it. When <strong>sending</strong>, data passes <strong>down</strong> the stack (4 → 1); when <strong>receiving</strong>, it passes <strong>up</strong> (1 → 4).</p>
+      <div class="fig" style="max-width:560px; margin:12px auto;"><svg viewBox="0 0 520 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TCP/IP four layer stack with protocols, data going down when sending and up when receiving"><defs><marker id="ah14" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--module)"/></marker></defs>
+        <g style="stroke:var(--module); stroke-width:1.4">
+          <rect x="90" y="20" width="340" height="44" rx="6" style="fill:var(--priority-bg)"/>
+          <rect x="90" y="72" width="340" height="44" rx="6" style="fill:var(--formula-bg)"/>
+          <rect x="90" y="124" width="340" height="44" rx="6" style="fill:var(--panel)"/>
+          <rect x="90" y="176" width="340" height="44" rx="6" style="fill:var(--example-bg)"/>
+        </g>
+        <text x="105" y="47" class="fig-label" style="font-size:13px; font-weight:700">4 Application</text><text x="415" y="47" text-anchor="end" class="fig-label" style="font-size:12px">HTTP, FTP, SMTP, POP3, IMAP</text>
+        <text x="105" y="99" class="fig-label" style="font-size:13px; font-weight:700">3 Transport</text><text x="415" y="99" text-anchor="end" class="fig-label" style="font-size:12px">TCP (UDP)</text>
+        <text x="105" y="151" class="fig-label" style="font-size:13px; font-weight:700">2 Internet</text><text x="415" y="151" text-anchor="end" class="fig-label" style="font-size:12px">IP</text>
+        <text x="105" y="203" class="fig-label" style="font-size:13px; font-weight:700">1 Link</text><text x="415" y="203" text-anchor="end" class="fig-label" style="font-size:12px">Ethernet, Wi-Fi</text>
+        <line x1="55" y1="24" x2="55" y2="214" style="stroke:var(--module); stroke-width:2" marker-end="url(#ah14)"/>
+        <text x="40" y="122" text-anchor="middle" class="fig-label" style="font-size:12px" transform="rotate(-90 40 122)">Sending</text>
+        <line x1="465" y1="214" x2="465" y2="24" style="stroke:var(--module); stroke-width:2" marker-end="url(#ah14)"/>
+        <text x="482" y="122" text-anchor="middle" class="fig-label" style="font-size:12px" transform="rotate(90 482 122)">Receiving</text>
+        <text x="260" y="242" text-anchor="middle" class="fig-label" style="font-size:11px">Each layer adds its own header on the way down and removes it on the way up</text>
+      </svg><div class="cap">The four TCP/IP layers and the protocols you need for each one.</div></div>
+
+      <div class="table-wrap"><table class="filetable">
+        <tr><th>Layer</th><th>What it does</th><th>Protocols</th></tr>
+        <tr><td><strong>4 Application</strong></td><td>Contains the programs used to exchange data, e.g. web browsers. Defines the protocols that apps use to exchange data and lets applications access the services of the lower layers. Passes data down to the transport layer.</td><td>HTTP, FTP, SMTP, POP3, IMAP</td></tr>
+        <tr><td><strong>3 Transport</strong></td><td>Regulates the network connection. Breaks the data into <strong>packets</strong> and sends them to the internet layer. Makes sure packets arrive <strong>in sequence and without errors</strong> by exchanging <strong>acknowledgements</strong> and retransmitting packets that are lost or corrupted.</td><td>TCP</td></tr>
+        <tr><td><strong>2 Internet</strong></td><td>Identifies the intended network and host. Adds the source and destination <strong>IP addresses</strong> and <strong>routes</strong> each packet across the networks.</td><td>IP</td></tr>
+        <tr><td><strong>1 Link</strong></td><td>Identifies and moves traffic across local network segments. Wraps IP packets into <strong>frames</strong> for transmission and maps IP addresses to <strong>MAC (physical) addresses</strong>. Deals with the specific hardware requirements of the network. Identifies the network protocol in the packet header and delivers the packet to the network.</td><td>Ethernet</td></tr>
+      </table></div>
+      <div class="example box">
+        <span class="label">Memory hook</span>
+        TCP acknowledgements work like WhatsApp ticks: the sender knows each packet arrived, and if no tick comes back, it sends that packet again.
+      </div>
+      <div class="extra box">
+        Extra: <strong>UDP</strong> (User Datagram Protocol) is the other transport protocol. It's faster but sends no acknowledgements, so lost packets are not resent. It's used for live video and gaming. You don't need it for 9618.
+      </div>
+
+      <div class="gap box">
+        Not in your notes, but on the syllabus ("how a protocol stack is used"):
+        <div class="def box" style="margin-top:8px;">
+          <span class="label">Encapsulation</span>
+          When sending, each layer adds its own <strong>header</strong> to the data from the layer above: TCP adds port and sequence numbers, IP adds IP addresses, the link layer adds MAC addresses and makes a frame. When receiving, each layer strips its header off and passes the rest up. This is why layers can be changed independently. For example, you can swap Ethernet for Wi-Fi without changing HTTP.
+        </div>
+      </div>
+
+      <h3 class="subtopic">Application-layer protocols</h3>
+      <span class="priority">high-yield</span>
+      <div class="table-wrap"><table class="filetable">
+        <tr><th>Protocol</th><th>Use</th><th>Key points</th></tr>
+        <tr><td><strong>HTTP</strong><br>HyperText Transfer Protocol</td><td>Transferring the data that makes up web pages on the WWW</td><td>A <strong>client–server</strong> protocol. Defines the format of the request and response messages. HTTPS is the secure (encrypted, TLS) version.</td></tr>
+        <tr><td><strong>FTP</strong><br>File Transfer Protocol</td><td>Sending files over a network</td><td>A browser can connect to an FTP address. <strong>Anonymous FTP</strong> lets you access files without identifying yourself. <strong>FTP commands</strong> let the user change directory, delete, close and rename files. Files are stored on an <strong>FTP server</strong>.</td></tr>
+        <tr><td><strong>SMTP</strong><br>Simple Mail Transfer Protocol</td><td><strong>Sending</strong> email</td><td>Text-based and connection-based. A <strong>push</strong> protocol: the client pushes email up to the mail server, and servers push it on to the recipient's server. On its own it only handles text, so attachments are encoded (<strong>MIME</strong>).</td></tr>
+        <tr><td><strong>POP3</strong><br>Post Office Protocol 3</td><td><strong>Receiving</strong> email</td><td>A <strong>pull</strong> protocol: the client periodically connects to the server, checks for new email and downloads it. The email is then usually <strong>deleted from the server</strong>, so it's only on that one device.</td></tr>
+        <tr><td><strong>IMAP</strong><br>Internet Message Access Protocol</td><td><strong>Receiving</strong> email</td><td>A <strong>pull</strong> protocol and more recent than POP3. Only a <strong>copy</strong> is downloaded; the original stays on the server until the user deletes it. Server and client are kept <strong>in sync</strong>, so every device sees the same mailbox.</td></tr>
+      </table></div>
+      <div class="warn box">
+        <span class="label">Corrected</span>
+        Your notes said SMTP is a push protocol because "the connection is open and kept active all the time". The connection isn't kept open permanently. "Push" means the <strong>sender starts the transfer and pushes the email to the server</strong>. In a pull protocol (POP3/IMAP), the receiver goes to the server and fetches the email. Also, "doesn't handle binary files" is true of basic SMTP, but images and videos are still sent by email because they're encoded as text using MIME.
+      </div>
+      <div class="gap box">
+        Your notes stopped mid-sentence on POP3. The key exam contrast with IMAP is that <strong>POP3 downloads and then (normally) deletes the email from the server</strong>, while <strong>IMAP leaves it on the server</strong> and keeps every device in sync.
+      </div>
+
+      <h3 class="subtopic">Requesting a web page (HTTP in action)</h3>
+      <ol class="steps">
+        <li>The user types a URL into the browser (application layer).</li>
+        <li>The browser asks a <strong>DNS server</strong> for the IP address that matches the domain name. A DNS server holds a database of URLs and IP addresses.</li>
+        <li>HTTP(S) sends the request from the application layer down to the transport layer (TCP).</li>
+        <li>TCP creates the data packets and sends them to the destination port on the server.</li>
+        <li>The server's TCP sends back an <strong>acknowledgement</strong>, and communication is established.</li>
+        <li>The web server sends the web page in HTML format back to the browser.</li>
+        <li>The browser interprets and displays the page, or sends the data in the right format to a media player.</li>
+      </ol>
+      <div class="warn box">
+        <span class="label">Corrected</span>
+        The slide puts the DNS steps after "TCP sends packets to the destination port". The <strong>DNS lookup has to come first</strong>, because TCP/IP can't send anything until it knows the server's IP address. The order above is the one to learn.
+      </div>
+
+      <h3 class="subtopic">BitTorrent</h3>
+      <p>A protocol based on a <strong>peer-to-peer</strong> network for fast sharing of files. Every node is called a <strong>peer</strong>, and very large numbers of peers are possible. There's no single server holding the file.</p>
+      <ol class="steps">
+        <li>A peer creates a small <strong>torrent file</strong> that contains metadata about the file.</li>
+        <li>The actual file is broken into equal-sized <strong>pieces</strong>.</li>
+        <li>Peers who want the file first get the torrent and connect to a <strong>tracker</strong>, a central server holding data about all the peers.</li>
+        <li>Each peer downloads pieces from many other peers at the same time. As soon as it has a piece, it becomes a source for that piece too.</li>
+      </ol>
+      <div class="table-wrap"><table class="keyline">
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td><strong>Swarm</strong></td><td>All the peers connected together that are sharing one torrent.</td></tr>
+        <tr><td><strong>Seed</strong></td><td>A peer that has the file (or a piece of it) and is uploading it to others.</td></tr>
+        <tr><td><strong>Leech</strong></td><td>A peer that logs off as soon as it has downloaded the full file. This is frowned on, because it hurts the swarm with its poor share ratio.</td></tr>
+        <tr><td><strong>Lurker</strong></td><td>A peer that downloads many files but never makes any new content available to the swarm.</td></tr>
+        <tr><td><strong>Share ratio</strong></td><td>Amount uploaded ÷ amount downloaded. A ratio above 1 has a positive impact on the swarm and a ratio below 1 has a negative impact.</td></tr>
+      </table></div>
+    </div>
+    <div class="margin">
+      <details class="recall"><summary><span class="label">Self-test</span>Name the four TCP/IP layers, top to bottom.</summary><div class="answer">Application, Transport, Internet, Link.</div></details>
+      <details class="recall"><summary><span class="label">Self-test</span>Which layer adds IP addresses and routes packets?</summary><div class="answer">The internet layer (IP).</div></details>
+      <details class="recall"><summary><span class="label">Self-test</span>POP3 vs IMAP: which leaves the email on the server?</summary><div class="answer">IMAP. POP3 normally deletes it after downloading.</div></details>
+      <details class="recall"><summary><span class="label">Self-test</span>Is SMTP push or pull?</summary><div class="answer">Push. It is used for sending email.</div></details>
+      <details class="recall"><summary><span class="label">Self-test</span>What is a BitTorrent tracker?</summary><div class="answer">A central server that holds data about all the peers sharing a torrent.</div></details>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <h4>Quiz — 14.1 Protocols</h4>
+    <details class="quiz-item"><summary>1. Explain why protocols are needed in communication.</summary><div class="qanswer">Both sender and receiver must follow the same set of rules (format, timing, error checking) so that the data sent can be understood correctly and communication succeeds.</div></details>
+    <details class="quiz-item"><summary>2. Describe the role of the transport layer when a file is sent.</summary><div class="qanswer">It splits the data into packets, numbers them so they can be put back in order, and passes them to the internet layer. It also handles acknowledgements and retransmits lost or corrupted packets so the data arrives complete and in sequence.</div></details>
+    <details class="quiz-item"><summary>3. A user reads email on a phone and a laptop and wants both to show the same inbox. POP3 or IMAP? Why?</summary><div class="qanswer">IMAP. It leaves the original email on the server and keeps the server and clients in sync. POP3 normally downloads the email and then deletes it from the server.</div></details>
+    <details class="quiz-item"><summary>4. Explain what is meant by a "seed" and a "leech" in BitTorrent.</summary><div class="qanswer">A seed is a peer that has the file (or pieces of it) and uploads it to other peers. A leech is a peer that downloads the whole file and then logs off without uploading back, so it has a poor share ratio and a negative impact on the swarm.</div></details>
+    <details class="quiz-item"><summary>5. What happens to the data as it passes down the TCP/IP stack?</summary><div class="qanswer">Each layer adds its own header (encapsulation). The transport layer adds port and sequence numbers, the internet layer adds IP addresses, and the link layer adds MAC addresses to make a frame.</div></details>
+  </div>
+</section>
+
+<section class="module" id="topic14-2">
+  <h2>14.2 Circuit Switching &amp; Packet Switching</h2>
+  <div class="cornell">
+    <div class="main">
+      <div class="fig" style="max-width:600px; margin:12px auto;"><svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuit switching uses one dedicated path; in packet switching packets take different routes">
+        <g style="stroke:var(--rule); stroke-width:1.2">
+          <line x1="30" y1="110" x2="90" y2="60"/><line x1="30" y1="110" x2="90" y2="160"/><line x1="90" y1="60" x2="170" y2="60"/><line x1="90" y1="160" x2="170" y2="160"/><line x1="90" y1="60" x2="170" y2="160"/><line x1="170" y1="60" x2="240" y2="110"/><line x1="170" y1="160" x2="240" y2="110"/>
+          <line x1="310" y1="110" x2="370" y2="60"/><line x1="310" y1="110" x2="370" y2="160"/><line x1="370" y1="60" x2="450" y2="60"/><line x1="370" y1="160" x2="450" y2="160"/><line x1="370" y1="60" x2="450" y2="160"/><line x1="450" y1="60" x2="520" y2="110"/><line x1="450" y1="160" x2="520" y2="110"/>
+        </g>
+        <polyline points="30,110 90,60 170,60 240,110" style="fill:none; stroke:var(--accent); stroke-width:5; stroke-linejoin:round; opacity:.8"/>
+        <polyline points="310,110 370,60 450,60 520,110" style="fill:none; stroke:var(--module); stroke-width:2.5; stroke-dasharray:6 4"/>
+        <polyline points="310,110 370,160 450,160 520,110" style="fill:none; stroke:var(--accent); stroke-width:2.5; stroke-dasharray:6 4"/>
+        <g style="fill:var(--panel); stroke:var(--module); stroke-width:1.5">
+          <circle cx="30" cy="110" r="10"/><circle cx="90" cy="60" r="9"/><circle cx="90" cy="160" r="9"/><circle cx="170" cy="60" r="9"/><circle cx="170" cy="160" r="9"/><circle cx="240" cy="110" r="10"/>
+          <circle cx="310" cy="110" r="10"/><circle cx="370" cy="60" r="9"/><circle cx="370" cy="160" r="9"/><circle cx="450" cy="60" r="9"/><circle cx="450" cy="160" r="9"/><circle cx="520" cy="110" r="10"/>
+        </g>
+        <text x="30" y="114" text-anchor="middle" class="fig-label" style="font-size:10px; font-weight:700">A</text><text x="240" y="114" text-anchor="middle" class="fig-label" style="font-size:10px; font-weight:700">B</text>
+        <text x="310" y="114" text-anchor="middle" class="fig-label" style="font-size:10px; font-weight:700">A</text><text x="520" y="114" text-anchor="middle" class="fig-label" style="font-size:10px; font-weight:700">B</text>
+        <text x="130" y="48" text-anchor="middle" class="fig-label" style="font-size:10px">dedicated circuit</text>
+        <text x="410" y="48" text-anchor="middle" class="fig-label" style="font-size:10px">packets 1, 3</text>
+        <text x="410" y="182" text-anchor="middle" class="fig-label" style="font-size:10px">packet 2</text>
+        <text x="135" y="212" text-anchor="middle" class="fig-label" style="font-size:13px; font-weight:700">Circuit switching</text>
+        <text x="415" y="212" text-anchor="middle" class="fig-label" style="font-size:13px; font-weight:700">Packet switching</text>
+      </svg><div class="cap">Left: one path is reserved for the whole call. Right: each packet is routed independently, so packets can arrive out of order and are reassembled at B.</div></div>
+
+      <h3 class="subtopic">Circuit switching</h3>
+      <div class="def box">
+        <span class="label">Definition</span>
+        A <strong>dedicated channel/circuit</strong> is set up between sender and receiver and lasts for the <strong>whole connection</strong>.
+      </div>
+      <ol class="steps">
+        <li>A circuit is established between sender and receiver.</li>
+        <li>Data is transferred (analogue or digital, in both directions).</li>
+        <li>After the transfer is complete, the connection is terminated.</li>
+      </ol>
+      <p><strong>Uses:</strong> public telephone networks (PSTN), private telephone networks, private data networks.</p>
+
+      <h3 class="subtopic">Packet switching</h3>
+      <div class="def box">
+        <span class="label">Definition</span>
+        A message is broken into <strong>packets</strong> that are sent <strong>independently</strong> from start to end. Each packet can follow its <strong>own route</strong>, so packets may arrive in a <strong>different order</strong> and are <strong>reassembled</strong> in the correct order at the destination.
+      </div>
+      <p>At each node, a <strong>router</strong> picks the best available route for each packet. That depends on how busy each route is, for example how many packets are queued at the next router, and the route chosen is normally the shortest path available at that moment.</p>
+
+      <h3 class="subtopic">Comparing the two</h3>
+      <span class="priority">high-yield</span>
+      <div class="table-wrap"><table class="filetable">
+        <tr><th></th><th>Circuit switching</th><th>Packet switching</th></tr>
+        <tr><td><strong>Advantages</strong></td><td>
+          • The circuit is dedicated to the single transmission only<br>
+          • The whole bandwidth is available<br>
+          • Faster data transfer rate once connected<br>
+          • Frames arrive in the same order they were sent<br>
+          • Data can't get lost, since it all follows the same route<br>
+          • Better for real-time applications (live calls, video)</td><td>
+          • No need to tie up a communication line<br>
+          • Can get round failed or faulty lines by re-routing packets<br>
+          • Easy to expand the traffic usage<br>
+          • Charged only for the data/duration of connectivity, not by distance and duration of a call<br>
+          • High data transmission is possible<br>
+          • Always uses digital networks, so digital data is sent directly</td></tr>
+        <tr><td><strong>Disadvantages</strong></td><td>
+          • Not very flexible: it sends empty frames and must use a single dedicated line<br>
+          • Nobody else can use the circuit even when it is idle<br>
+          • If the dedicated line fails, there's no alternative route<br>
+          • Dedicated channels need greater bandwidth<br>
+          • Setting up the link before transmission can take a long time</td><td>
+          • The protocols are more complex<br>
+          • A lost packet must be re-sent, which wastes time<br>
+          • Doesn't work well with real-time data streams<br>
+          • The channel shares its bandwidth with other packets<br>
+          • There's a delay at the destination while packets are reassembled<br>
+          • Needs a lot of RAM to buffer and regroup large amounts of data</td></tr>
+      </table></div>
+
+      <h3 class="subtopic">Packet structure</h3>
+      <div class="fig" style="max-width:520px; margin:12px auto;"><svg viewBox="0 0 480 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Packet made of header, payload and trailer">
+        <g style="stroke:var(--module); stroke-width:1.5"><rect x="10" y="12" width="140" height="40" style="fill:var(--priority-bg)"/><rect x="150" y="12" width="230" height="40" style="fill:var(--panel)"/><rect x="380" y="12" width="90" height="40" style="fill:var(--formula-bg)"/></g>
+        <text x="80" y="37" text-anchor="middle" class="fig-label" style="font-size:13px; font-weight:700">Header</text>
+        <text x="265" y="37" text-anchor="middle" class="fig-label" style="font-size:13px; font-weight:700">Payload (the data)</text>
+        <text x="425" y="37" text-anchor="middle" class="fig-label" style="font-size:13px; font-weight:700">Trailer</text>
+        <text x="80" y="70" text-anchor="middle" class="fig-label" style="font-size:10px">addresses, hop no., seq. no.</text>
+        <text x="425" y="70" text-anchor="middle" class="fig-label" style="font-size:10px">end marker / check</text>
+      </svg><div class="cap">Your notes call the last part the "footer". The usual term is the <strong>trailer</strong>, and either should get the mark.</div></div>
+      <div class="table-wrap"><table class="keyline">
+        <tr><th>The packet header contains</th></tr>
+        <tr><td>IP address of the source · IP address of the destination · current hop number · length of the packet in bytes · number of packets in the message · sequence number (to reassemble in order) · checksum value</td></tr>
+      </table></div>
+
+      <h3 class="subtopic">Routing packets: hopping</h3>
+      <p><strong>The problem:</strong> lost packets can keep "bouncing" from router to router and never reach their destination. If too many lost packets build up, they clog the network.</p>
+      <ol class="steps">
+        <li>A <strong>hop number</strong> is added to the packet header. It's set by the network protocol and the routing table.</li>
+        <li>Each time the packet passes through a router, the hop number is <strong>decreased by 1</strong>.</li>
+        <li>If the hop number reaches <strong>0</strong> before the packet arrives, the next router <strong>deletes</strong> it. Each packet can only hop a finite number of times.</li>
+        <li>A <strong>checksum</strong> checks the data's integrity. If the checksum calculated at the destination is different, a request is made to <strong>resend</strong> the packet.</li>
+        <li>A priority value is sometimes added too, to show which packet queue should be used.</li>
+      </ol>
+      <div class="extra box">Extra: in real IP this hop number is called the <strong>TTL (time to live)</strong>.</div>
+
+      <h3 class="subtopic">Routing tables</h3>
+      <p>Each router holds a routing table with the information it needs to forward a packet along the shortest or best route to its destination. When a packet arrives, the router checks its header against the table, and the table says which router to send it to next (the next hop).</p>
+      <div class="table-wrap"><table class="keyline">
+        <tr><th>A routing table includes</th></tr>
+        <tr><td>Number of hops · MAC address of the next router · metrics (cost of each available route, to choose the best one) · network destination (network ID) or pathway · gateway (the entry point to the target network) · netmask (used to generate the network ID) · interface (which local interface is responsible for reaching the gateway)</td></tr>
+      </table></div>
+    </div>
+    <div class="margin">
+      <details class="recall"><summary><span class="label">Self-test</span>Which switching method is better for a live phone call? Why?</summary><div class="answer">Circuit switching. It has a dedicated line with the full bandwidth, data arrives in order, and there's no reassembly delay.</div></details>
+      <details class="recall"><summary><span class="label">Self-test</span>Why can packets arrive out of order?</summary><div class="answer">Each packet is routed independently and can take a different path.</div></details>
+      <details class="recall"><summary><span class="label">Self-test</span>What happens when a packet's hop number reaches 0?</summary><div class="answer">The next router deletes it, which stops lost packets clogging the network.</div></details>
+      <details class="recall"><summary><span class="label">Self-test</span>Which header field lets packets be reassembled?</summary><div class="answer">The sequence number, together with the number of packets in the message.</div></details>
+    </div>
+  </div>
+
+  <div class="quiz">
+    <h4>Quiz — 14.2 Circuit &amp; Packet Switching</h4>
+    <details class="quiz-item"><summary>1. Describe how packet switching sends a message.</summary><div class="qanswer">The message is split into packets, each with a header holding the source and destination IP addresses, a sequence number and so on. Each packet is sent independently, and routers choose the best available route for each one, so packets may take different routes and arrive out of order. At the destination they are reassembled into the right order using the sequence numbers.</div></details>
+    <details class="quiz-item"><summary>2. Give two disadvantages of circuit switching.</summary><div class="qanswer">Any two of: no one else can use the circuit even when it's idle; there's no alternative route if the line fails; setting up the link can take a long time; it needs greater bandwidth; it's inflexible.</div></details>
+    <details class="quiz-item"><summary>3. Explain the role of a router in packet switching.</summary><div class="qanswer">It reads the destination address in the packet header, looks it up in its routing table, and forwards the packet to the next router (hop) on the best available route. It also decreases the hop number and deletes the packet if the hop number reaches 0.</div></details>
+    <details class="quiz-item"><summary>4. Why is a hop number added to each packet?</summary><div class="qanswer">To stop lost packets bouncing between routers forever. Each router decreases it by 1, and the packet is deleted when it reaches 0, so the network doesn't clog up.</div></details>
+    <details class="quiz-item"><summary>5. How does the receiver know a packet was corrupted, and what happens next?</summary><div class="qanswer">It recalculates the checksum and compares it with the checksum value in the header. If they're different, it requests that the packet be resent.</div></details>
   </div>
 </section>
 
@@ -1270,6 +1525,77 @@ Journal.Season &larr; Spring</pre>
         <tr><td><strong>Semi-supervised</strong></td><td>A small amount of labelled data plus a large amount of unlabelled data (unlabelled data is much cheaper to get).</td><td>A web crawler classifying web pages into sport, science, finance etc.</td></tr>
       </table></div>
 
+      <h3 class="subtopic">Machine learning vs deep learning</h3>
+      <span class="priority">high-yield</span>
+      <div class="table-wrap"><table class="filetable">
+        <tr><th>Machine learning</th><th>Deep learning</th></tr>
+        <tr><td>Machines make decisions on their own based on past data</td><td>Machines make decisions using an artificial neural network</td></tr>
+        <tr><td>Needs only a small amount of data for training</td><td>Needs large amounts of data for training</td></tr>
+        <tr><td>Most features of the data must be identified in advance and manually coded into the system</td><td>Learns the features of the data by itself, so there's no need to identify them in advance</td></tr>
+        <tr><td>Modular approach: the problem is split into parts</td><td>Solves the problem from beginning to end as a single unit</td></tr>
+        <tr><td>Testing takes a long time</td><td>Testing takes less time</td></tr>
+        <tr><td>Uses clear rules, so you can see why each decision was made</td><td>The reasoning is very hard to follow (a <strong>"black box"</strong>), because it decides using its own logic</td></tr>
+      </table></div>
+
+      <h3 class="subtopic">Applications of deep learning</h3>
+      <div class="table-wrap"><table class="keyline">
+        <tr><th>Application</th><th>How it works</th></tr>
+        <tr><td><strong>Photograph enhancement</strong></td><td>Smartphone cameras use deep learning to give photos DSLR quality. The system is trained by taking the same photo with a DSLR and a smartphone and comparing the two. It's then tested on a large number of photos taken only with a DSLR.</td></tr>
+        <tr><td><strong>Turning monochrome photos into colour</strong></td><td>The system is trained by searching websites for data that lets it recognise objects and map the right colour to each one, producing an accurate coloured image.</td></tr>
+        <tr><td><strong>Chatbots</strong></td><td>Artificially replicate the patterns of human interaction using machine learning.</td></tr>
+      </table></div>
+
+      <h3 class="subtopic">Future developments</h3>
+      <div class="table-wrap"><table class="filetable">
+        <tr><th>AI</th><th>Machine learning</th><th>Deep learning</th></tr>
+        <tr><td>Detecting crime before it happens by looking at existing patterns<br>Humanoid AI machines (androids) carrying out human tasks</td><td>More efficient health care and diagnostics, e.g. early detection of cancer and eye defects<br>Better marketing based on the buying behaviour of target groups</td><td>More personalisation, e.g. personalised cancer treatment<br>Hyper-intelligent personal assistants</td></tr>
+      </table></div>
+
+      <h3 class="subtopic">Back propagation of errors</h3>
+      <span class="priority">high-yield</span>
+      <ul class="steps">
+        <li>Each connection in the neural network is given a <strong>weighting</strong>.</li>
+        <li>At first the weightings are <strong>random</strong>, because nobody knows which values will give the best results.</li>
+        <li>The network is trained during development, and training is <strong>iterative</strong>.</li>
+        <li>The system's output is compared with the expected results, and the differences (errors) are calculated.</li>
+        <li>The errors are <strong>propagated back</strong> through the network to update the weightings.</li>
+      </ul>
+      <div class="fig" style="max-width:560px; margin:12px auto;"><svg viewBox="0 0 520 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Back propagation cycle: forward pass, compare with expected output, calculate error gradient, propagate back and adjust weights, repeat until error acceptable"><defs><marker id="ah18" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--module)"/></marker></defs>
+        <g style="stroke:var(--module); stroke-width:1.4">
+          <rect x="10" y="20" width="150" height="50" rx="8" style="fill:var(--panel)"/>
+          <rect x="185" y="20" width="150" height="50" rx="8" style="fill:var(--panel)"/>
+          <rect x="360" y="20" width="150" height="50" rx="8" style="fill:var(--panel)"/>
+          <rect x="185" y="130" width="150" height="50" rx="8" style="fill:var(--priority-bg)"/>
+          <rect x="360" y="130" width="150" height="50" rx="8" style="fill:var(--formula-bg)"/>
+        </g>
+        <text x="85" y="42" text-anchor="middle" class="fig-label" style="font-size:12px; font-weight:700">1 Forward pass</text><text x="85" y="58" text-anchor="middle" class="fig-label" style="font-size:10px">inputs → outputs</text>
+        <text x="260" y="42" text-anchor="middle" class="fig-label" style="font-size:12px; font-weight:700">2 Compare</text><text x="260" y="58" text-anchor="middle" class="fig-label" style="font-size:10px">with expected output</text>
+        <text x="435" y="42" text-anchor="middle" class="fig-label" style="font-size:12px; font-weight:700">3 Error gradient</text><text x="435" y="58" text-anchor="middle" class="fig-label" style="font-size:10px">found using calculus</text>
+        <text x="435" y="152" text-anchor="middle" class="fig-label" style="font-size:12px; font-weight:700">Error acceptable?</text><text x="435" y="168" text-anchor="middle" class="fig-label" style="font-size:10px">yes → successful model</text>
+        <text x="260" y="152" text-anchor="middle" class="fig-label" style="font-size:12px; font-weight:700">4 Feed error back</text><text x="260" y="168" text-anchor="middle" class="fig-label" style="font-size:10px">adjust each weighting</text>
+        <g style="stroke:var(--module); stroke-width:1.6; fill:none">
+          <line x1="160" y1="45" x2="183" y2="45" marker-end="url(#ah18)"/>
+          <line x1="335" y1="45" x2="358" y2="45" marker-end="url(#ah18)"/>
+          <line x1="435" y1="70" x2="435" y2="128" marker-end="url(#ah18)"/>
+          <line x1="360" y1="155" x2="337" y2="155" marker-end="url(#ah18)"/>
+          <path d="M185,155 H85 V72" marker-end="url(#ah18)"/>
+        </g>
+        <text x="348" y="148" text-anchor="middle" class="fig-label" style="font-size:10px">no</text>
+        <text x="130" y="198" text-anchor="middle" class="fig-label" style="font-size:10px">repeat (iterate) with the new weightings</text>
+      </svg><div class="cap">The training loop. It repeats until the errors are within acceptable limits or eliminated.</div></div>
+      <div class="table-wrap"><table class="keyline">
+        <tr><th>Type of back propagation</th><th>Key points</th></tr>
+        <tr><td><strong>Static</strong></td><td>Maps static inputs to a static output. The mapping is instant.</td></tr>
+        <tr><td><strong>Recurrent</strong></td><td>Training is more difficult. Activation is fed forward until a fixed value is achieved.</td></tr>
+      </table></div>
+
+      <h3 class="subtopic">Regression</h3>
+      <div class="def box">
+        <span class="label">Regression</span>
+        A way of analysing data before it is input into a system or model. It learns the relationship between the inputs (<strong>independent variables</strong>, the cause) and the output (<strong>dependent variable</strong>, the effect), so it can <strong>predict the outcome</strong> of an event from new input data. It also shows how the dependent variable changes when the independent variables change. It's used in <strong>supervised</strong> learning.
+      </div>
+      <div class="example box"><span class="label">Example</span>Predicting a house price (dependent) from its floor area and number of bedrooms (independent).</div>
+
       <div class="gap box">
         Not in your notes, but on the syllabus:
         <div class="def box" style="margin-top:8px;">
@@ -1279,14 +1605,6 @@ Journal.Season &larr; Spring</pre>
         <div class="def box">
           <span class="label">Artificial neural networks</span>
           Layers of connected nodes: an <strong>input layer</strong>, one or more <strong>hidden layers</strong> and an <strong>output layer</strong>. Each connection has a <strong>weight</strong>. Many hidden layers = deep learning.
-        </div>
-        <div class="def box">
-          <span class="label">Back propagation of errors</span>
-          The network's output is compared with the expected output. The error is sent backwards through the layers and the weights are adjusted to reduce it. Repeating this is how the network learns.
-        </div>
-        <div class="def box">
-          <span class="label">Regression</span>
-          A statistical method used in supervised learning to predict a continuous value from inputs (e.g. predicting a house price from its size).
         </div>
       </div>
     </div>
@@ -1303,6 +1621,9 @@ Journal.Season &larr; Spring</pre>
         <summary><span class="label">Self-test</span>What does A* add to Dijkstra's algorithm?</summary>
         <div class="answer">A heuristic estimate of the distance left to the goal.</div>
       </details>
+      <details class="recall"><summary><span class="label">Self-test</span>Why is deep learning called a "black box"?</summary><div class="answer">Its reasoning is very hard to follow, because it makes decisions using its own logic learned from the data.</div></details>
+      <details class="recall"><summary><span class="label">Self-test</span>Why are the first weightings random?</summary><div class="answer">Nobody knows in advance which weightings will give the best results.</div></details>
+      <details class="recall"><summary><span class="label">Self-test</span>Static vs recurrent back propagation?</summary><div class="answer">Static maps static inputs to a static output instantly. Recurrent is harder to train, and activation is fed forward until a fixed value is reached.</div></details>
     </div>
   </div>
 
@@ -1313,6 +1634,9 @@ Journal.Season &larr; Spring</pre>
     <details class="quiz-item"><summary>3. Why is semi-supervised learning often used for classifying web pages?</summary><div class="qanswer">Labelling millions of pages by hand is expensive; a small labelled set plus lots of cheap unlabelled pages gives good results at lower cost.</div></details>
     <details class="quiz-item"><summary>4. Describe back propagation.</summary><div class="qanswer">The output is compared with the expected output; the error is passed backwards through the network and the weights are adjusted to reduce it, repeated until the error is small.</div></details>
     <details class="quiz-item"><summary>5. Give the difference between narrow AI and general AI.</summary><div class="qanswer">Narrow AI outperforms humans at one specific task; general AI matches a human at any intellectual task.</div></details>
+    <details class="quiz-item"><summary>6. Give three differences between machine learning and deep learning.</summary><div class="qanswer">Any three of: DL uses artificial neural networks; DL needs much more training data; ML needs features identified and coded in advance, while DL learns them itself; ML is modular, while DL solves the problem end to end; DL testing is quicker; ML decisions can be explained, while DL is a "black box".</div></details>
+    <details class="quiz-item"><summary>7. Explain how a deep learning system could be trained to enhance smartphone photos.</summary><div class="qanswer">The same scenes are photographed with a DSLR and with a smartphone. The network compares each pair and adjusts its weightings until its output from the smartphone photo matches the DSLR photo. It is then tested on photos taken only with a DSLR.</div></details>
+    <details class="quiz-item"><summary>8. What is regression used for in machine learning?</summary><div class="qanswer">Predicting the outcome (dependent variable) from input data (independent variables), by learning the relationship between them from training data. It's used in supervised learning.</div></details>
   </div>
 </section>
 
