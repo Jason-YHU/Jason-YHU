@@ -1561,15 +1561,20 @@ ENDFUNCTION</pre>
     hdr.classList.toggle('compact', on); openedAt=null;
     setOpen(on ? false : pref);
   }
-  function onScroll(){
-    var y=window.pageYOffset;
+  function getY(e){
+    var t=e && e.target, y=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;
+    if(t && t.nodeType===1 && t!==document.documentElement && t!==document.body && t.scrollHeight>t.clientHeight*2 && !(hdr && hdr.contains(t))) y=Math.max(y,t.scrollTop);
+    return y;
+  }
+  function onScroll(e){
+    var y=getY(e);
     if(goingTop){ if(y<20){ goingTop=false; compact(false); setOpen(true); } return; }
     var c=hdr && hdr.classList.contains('compact');
     if(!c && y>220) compact(true);
     else if(c && y<20) compact(false);
     else if(c && openedAt!==null && Math.abs(y-openedAt)>150){ setOpen(false); openedAt=null; }
   }
-  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  document.addEventListener('scroll',onScroll,{passive:true,capture:true}); window.addEventListener('resize',onScroll); onScroll();
   if(tw) tw.querySelector('nav.toc').addEventListener('click',function(){
     if(hdr && hdr.classList.contains('compact')) setOpen(false);
   });
