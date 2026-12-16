@@ -97,8 +97,11 @@ nav.toc a:hover{border-color:var(--module);}
 html{scroll-behavior:smooth;}
 .totop{position:fixed; right:14px; bottom:14px; z-index:30; display:none; font-family:"Helvetica Neue",Arial,sans-serif; font-size:10pt; font-weight:600; color:#fff; background:var(--module); border:none; border-radius:22px; padding:9px 16px; box-shadow:0 2px 8px rgba(0,0,0,.25); cursor:pointer;}
 .totop.show{display:block;}
+header .headtext{overflow:hidden; max-height:200px;}
+header.compact{padding-top:8px; padding-bottom:8px;}
+header.compact .headtext{max-height:0; opacity:0;}
+header.compact details.tocwrap{margin-top:0;}
 @media (max-width:760px){
-  header{position:static;}
   nav.toc a{padding:7px 12px;}
 }
 @media print{.totop{display:none !important;}}
@@ -220,8 +223,10 @@ footer{margin-top:50px; padding-top:14px; border-top:1px solid var(--rule); font
 <body>
 
 <header>
+  <div class="headtext">
   <h1>Computer Science Notes</h1>
   <div class="subtitle">Cambridge International A Level Computer Science (9618) · organised from class notes, checked against the 9618 syllabus (2027–2029)</div>
+  </div>
   <details class="tocwrap" id="tocwrap" open>
   <summary>Topics</summary>
   <nav class="toc">
@@ -1534,16 +1539,42 @@ ENDFUNCTION</pre>
     var t=id ? document.getElementById(id) : null;
     if(!t) return;
     e.preventDefault();
+    if(hdr && t!==document.body){ hdr.classList.add('compact'); setOpen(false); }
     goTo(t.getBoundingClientRect().top + window.pageYOffset - offset() - 8);
     try{ history.replaceState(null,'','#'+id); }catch(err){}
   });
-  var tw=document.getElementById('tocwrap');
+  var tw=document.getElementById('tocwrap'), pref=true, skip=0, openedAt=null, goingTop=false;
   if(tw){
-    try{ if(localStorage.getItem('tocOpenCS')==='0') tw.open=false; }catch(e){}
-    tw.addEventListener('toggle',function(){ try{ localStorage.setItem('tocOpenCS', tw.open?'1':'0'); }catch(e){} });
+    try{ if(localStorage.getItem('tocOpenCS')==='0') pref=false; }catch(e){}
+    if(!pref){ skip++; tw.open=false; }
+    tw.addEventListener('toggle',function(){
+      if(skip>0){ skip--; return; }
+      if(hdr && hdr.classList.contains('compact')){ openedAt = tw.open ? window.pageYOffset : null; return; }
+      pref=tw.open; try{ localStorage.setItem('tocOpenCS', pref?'1':'0'); }catch(e){}
+    });
   }
+  function setOpen(v){ if(tw && tw.open!==v){ skip++; tw.open=v; } }
+  // Auto-collapse: heading and topic bar fold away once you scroll into the notes (same as the physics page),
+  // and come back when you return to the top. The Topics button still works while folded.
+  function compact(on){
+    if(!hdr || hdr.classList.contains('compact')===on) return;
+    hdr.classList.toggle('compact', on); openedAt=null;
+    setOpen(on ? false : pref);
+  }
+  function onScroll(){
+    var y=window.pageYOffset;
+    if(goingTop){ if(y<20){ goingTop=false; compact(false); setOpen(true); } return; }
+    var c=hdr && hdr.classList.contains('compact');
+    if(!c && y>220) compact(true);
+    else if(c && y<20) compact(false);
+    else if(c && openedAt!==null && Math.abs(y-openedAt)>150){ setOpen(false); openedAt=null; }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if(tw) tw.querySelector('nav.toc').addEventListener('click',function(){
+    if(hdr && hdr.classList.contains('compact')) setOpen(false);
+  });
   if(btn){
-    btn.addEventListener('click',function(){ if(tw) tw.open=true; goTo(0); });
+    btn.addEventListener('click',function(){ if(window.pageYOffset<20){ compact(false); setOpen(true); return; } goingTop=true; goTo(0); });
     function toggle(){ btn.classList.toggle('show', window.pageYOffset>700); }
     window.addEventListener('scroll',toggle,{passive:true}); toggle();
   }
