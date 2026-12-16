@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Science Mind Map — 9618</title>
+<style>
+:root{
+  --bg: #faf9f6;
+  --panel: #ffffff;
+  --ink: #1c1c1c;
+  --ink-soft: #52524f;
+  --rule: #ddd8cc;
+  --module: #1f3a5f;
+  --subtopic: #0f5c4a;
+  --accent: #b8452f;
+  --accent-bg: #fbeae5;
+  --formula-bg: #eef2f7;
+  --formula-border: #b7c6dd;
+  --example-bg: #f4f7ee;
+  --example-border: #c3d1a8;
+  --priority-bg: #fff3d6;
+  --priority-border: #e2b23c;
+  --priority-ink: #7a5300;
+  --recall-bg: #f2f0fb;
+  --recall-border: #cabde8;
+  --mono-bg: #f0efe9;
+  --warn-bg: #fdeceb;
+  --warn-border: #d98f85;
+  --warn-ink: #8a2f24;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#181a17; --panel:#20231f; --ink:#eae7dd; --ink-soft:#b7b3a4;
+    --rule:#3a3d35; --module:#8fb4e0; --subtopic:#6fd4ae; --accent:#e59379;
+    --accent-bg:#3a2620; --formula-bg:#20293a; --formula-border:#3c5578;
+    --example-bg:#232a1e; --example-border:#4c5f34; --priority-bg:#3a2f10;
+    --priority-border:#8a6a1f; --priority-ink:#f0c569; --recall-bg:#251f34;
+    --recall-border:#4d3f6b; --mono-bg:#26281f;
+    --warn-bg:#3a201c; --warn-border:#8a453a; --warn-ink:#f0a99a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#181a17; --panel:#20231f; --ink:#eae7dd; --ink-soft:#b7b3a4;
+  --rule:#3a3d35; --module:#8fb4e0; --subtopic:#6fd4ae; --accent:#e59379;
+  --accent-bg:#3a2620; --formula-bg:#20293a; --formula-border:#3c5578;
+  --example-bg:#232a1e; --example-border:#4c5f34; --priority-bg:#3a2f10;
+  --priority-border:#8a6a1f; --priority-ink:#f0c569; --recall-bg:#251f34;
+  --recall-border:#4d3f6b; --mono-bg:#26281f;
+  --warn-bg:#3a201c; --warn-border:#8a453a; --warn-ink:#f0a99a;
+}
+
+*{box-sizing:border-box;}
+body{background:var(--bg); color:var(--ink); font-family:"Helvetica Neue",Arial,sans-serif; margin:0 auto; max-width:1400px; padding:14px 16px 30px;}
+h1.topicnum{font-size:20pt; color:var(--module); margin:6px 0 4px;}
+.topicsub{color:var(--ink-soft); font-size:10pt;}
+.mm-top{display:flex; justify-content:space-between; gap:10px; font-size:10pt;}
+.mm-top a{color:var(--module); text-decoration:none; font-weight:600;}
+.mm-hint{font-family:inherit;}
+/* ---------- Mind map ---------- */
+#mindmap .mm-bar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0;}
+#mindmap .mm-bar button{font:600 10pt "Helvetica Neue",Arial,sans-serif; padding:7px 12px; border-radius:8px; border:1px solid var(--rule); background:var(--panel); color:var(--ink); cursor:pointer;}
+#mindmap .mm-bar input{flex:1 1 180px; min-width:0; font:10pt "Helvetica Neue",Arial,sans-serif; padding:7px 10px; border-radius:8px; border:1px solid var(--rule); background:var(--bg); color:var(--ink);}
+#mindmap .mm-hint{font-size:9.5pt; color:var(--ink-soft); margin:4px 0 0;}
+.mm-scroll{overflow:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--rule); border-radius:10px; background:var(--panel); max-height:78vh; touch-action:pan-x pan-y;}
+.mm-stage{position:relative; transform-origin:0 0;}
+.mm-stage svg{position:absolute; left:0; top:0; overflow:visible; pointer-events:none;}
+.mm-node{position:absolute; box-sizing:border-box; font-family:"Helvetica Neue",Arial,sans-serif; font-size:10pt; line-height:1.3; border-radius:9px; padding:6px 10px; border:1.5px solid var(--c, var(--module)); background:var(--bg); color:var(--ink); cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent;}
+.mm-node.d0{white-space:nowrap; max-width:none!important; font-size:12pt; font-weight:700; background:var(--module); color:var(--bg); border-color:var(--module);}
+.mm-node.d1{font-weight:700; background:var(--c); color:#fff; border-color:var(--c);}
+.mm-node.d2{font-weight:600;}
+.mm-node.d3{font-size:9.5pt; border-style:dashed; cursor:default; border-width:1px;}
+.mm-node .mm-tog{display:inline-block; min-width:1.1em; text-align:center; margin-left:6px; font-weight:700; opacity:.85;}
+.mm-node .mm-go{display:inline-block; margin-left:6px; font-size:9pt; font-weight:700; text-decoration:none; color:var(--c); border:1px solid var(--c); border-radius:6px; padding:0 5px;}
+.mm-node .mm-missing{display:inline-block; margin-left:6px; font-size:8.5pt; font-weight:600; color:var(--warn-ink);}
+.mm-node.hit{box-shadow:0 0 0 3px var(--priority-border);}
+.mm-node.hy::after{content:"★"; position:absolute; top:-8px; right:-6px; font-size:11px; color:var(--priority-ink);}
+
+.mm-scroll{max-height:none; height:calc(100vh - 200px); min-height:420px;}
+</style>
+</head>
+<body>
+<!-- ===================== MIND MAP ===================== -->
+<main id="mindmap">
+  <nav class="mm-top"><a href="index.html">← Home</a><a href="Computer_Science_notes.html">Computer Science notes →</a></nav>
+  <h1 class="topicnum">Computer Science Mind Map</h1>
+  <div class="topicsub">All of A Level 9618 (topics 13–20). Tap a topic to open it, tap a subtopic to see its key points, and tap <strong>notes →</strong> to open that section of your notes. ★ = high-yield.</div>
+  <div class="mm-bar">
+    <button type="button" id="mmExpand">Open all</button>
+    <button type="button" id="mmCollapse">Close all</button>
+    <button type="button" id="mmZoomOut" aria-label="Zoom out">−</button>
+    <button type="button" id="mmZoomIn" aria-label="Zoom in">+</button>
+    <input type="search" id="mmSearch" placeholder="Search the map, e.g. IMAP, RPN, pipelining" aria-label="Search the mind map">
+  </div>
+  <div class="mm-scroll" id="mmScroll"><div class="mm-stage" id="mmStage"><svg id="mmLinks"></svg></div></div>
+  <p class="mm-hint">Scroll sideways to follow a branch. Subtopics marked <span style="color:var(--warn-ink); font-weight:600;">not in notes yet</span> are on the syllabus, but you haven't covered them in class notes yet.</p>
+</main>
+
+<script>
+(function(){
+  var C=['#3b6ea5','#2e8b74','#b5652b','#7a5bb0','#b0435a','#2f8a9e','#8a7a2a','#5a6f86'];
+  var T=[
+   {t:'13 Data Representation',k:[
+     {t:'13.1 User-defined data types',id:'topic13-1',k:['Non-composite: enumerated, pointer','Composite: record, set, class/object','TYPE TSeason = (Spring, Summer, …)','Pointer: TYPE TPtr = ^INTEGER; ^ dereferences, @ gives address','Choose a type to suit the problem and justify it'],hy:1},
+     {t:'13.2 File organisation & access',id:'topic13-2',k:['Serial: records in order of arrival','Sequential: ordered by key field','Random: address from a hashing algorithm','Direct access vs sequential access','Collisions: overflow area / next free slot','Choose organisation for a given use'],hy:1},
+     {t:'13.3 Floating-point numbers',id:'topic13-3',k:['Mantissa × 2^exponent, two\'s complement','Normalise: first two bits differ (01… or 10…)','More mantissa bits → precision, more exponent bits → range','Binary ↔ denary conversion','Rounding errors, overflow, underflow'],hy:1}]},
+   {t:'14 Communication & Internet',k:[
+     {t:'14.1 Protocols',id:'topic14-1',k:['Protocol = agreed set of rules','TCP/IP: Application, Transport, Internet, Link','Data passes down the stack to send, up to receive','HTTP, FTP, SMTP (push), POP3/IMAP (pull)','BitTorrent: peers, swarm, seed, leech, tracker'],hy:1},
+     {t:'14.2 Circuit & packet switching',id:'topic14-2',k:['Circuit: dedicated path for whole connection','Packet: independent packets, own routes, reassembled','Header: source/dest IP, hop no., seq. no., checksum','Router uses routing table, picks next hop','Hop number stops lost packets looping'],hy:1}]},
+   {t:'15 Hardware & Virtual Machines',k:[
+     {t:'15.1 Processors & VMs',id:'topic15-1',k:['RISC vs CISC','Pipelining: fetch/decode/execute overlap','Interrupts in a pipeline','SISD, SIMD, MISD, MIMD','Massively parallel computers','Virtual machines: benefits & limitations'],hy:1},
+     {t:'15.2 Boolean algebra & logic',id:'topic15-2',k:['Boolean laws, De Morgan\'s','Simplify expressions','Half adder & full adder','SR and JK flip-flops','Karnaugh maps (K-maps)'],hy:1}]},
+   {t:'16 System Software',k:[
+     {t:'16.1 Purposes of an OS',id:'topic16-1',k:['Maximise resource use, hide hardware complexity','Process states: ready, running, blocked','Scheduling: FCFS, round robin, SJF, SRTF','Interrupt handling, PCB','Paging, segmentation, virtual memory','Disk thrashing, page replacement'],hy:1},
+     {t:'16.2 Translation software',id:'topic16-2',k:['Interpreter vs compiler','Stages: lexical, syntax, code gen, optimisation','BNF and syntax diagrams','Reverse Polish Notation (RPN)','Evaluate RPN with a stack'],hy:1}]},
+   {t:'17 Security',k:[
+     {t:'17.1 Encryption & digital certificates',k:['Symmetric vs asymmetric encryption','Public key & private key','Quantum cryptography','SSL / TLS: handshake, uses','Digital signatures & digital certificates','Certificate authority (CA)'],hy:1}]},
+   {t:'18 Artificial Intelligence',k:[
+     {t:'18.1 AI',id:'topic18-1',k:['Graphs: Dijkstra\'s and A* algorithms','ML: supervised, unsupervised, reinforcement','Deep learning & artificial neural networks','Back propagation of errors','Regression','ML vs deep learning'],hy:1}]},
+   {t:'19 Computational Thinking',k:[
+     {t:'19.1 Algorithms',id:'topic19-1',k:['Linear & binary search','Insertion & bubble sort','ADTs: stack, queue, linked list, binary tree','Graphs, dictionaries','Big O notation','Implement ADTs from others'],hy:1},
+     {t:'19.2 Recursion',id:'topic19-2',k:['Base case + general case','Winding & unwinding','Compiler uses a stack','Trace recursive algorithms','Recursion vs iteration'],hy:1}]},
+   {t:'20 Further Programming',k:[
+     {t:'20.1 Programming paradigms',k:['Low-level: addressing modes','Imperative (procedural)','OOP: classes, objects, inheritance, polymorphism, encapsulation','Declarative: facts, rules, goals (Prolog)'],hy:1},
+     {t:'20.2 File processing & exceptions',k:['Serial, sequential and random files','OPENFILE, READ, WRITE, SEEK, GETRECORD, PUTRECORD','Exception handling: TRY…EXCEPT','Why exceptions are needed'],hy:0}]}
+  ];
+  var root={t:'9618 A Level',k:T,open:true,d:0};
+  (function prep(n,d,c){ n.d=d; n.c=c; n.open=!!n.open; n.kids=(n.k||[]).map(function(x,i){ if(typeof x==='string') x={t:x}; return prep(x,d+1,d===0?C[i%C.length]:c); }); return n; })(root,0,null);
+  var stage=document.getElementById('mmStage'), svg=document.getElementById('mmLinks'), scroll=document.getElementById('mmScroll');
+  if(!stage) return;
+  var COLW=[160,230,250,270], GAP=10, zoom=1, query='';
+  function el(n){
+    if(n.el) return n.el;
+    var e=document.createElement('div'); e.className='mm-node d'+n.d+(n.hy&&n.d===2?' hy':''); if(n.c) e.style.setProperty('--c',n.c);
+    e.style.maxWidth=(COLW[n.d]-30)+'px';
+    var s=document.createElement('span'); s.textContent=n.t; e.appendChild(s);
+    if(n.kids.length){ n.tog=document.createElement('span'); n.tog.className='mm-tog'; e.appendChild(n.tog); }
+    if(n.d===2){
+      if(n.id){ var a=document.createElement('a'); a.className='mm-go'; a.href='Computer_Science_notes.html#'+n.id; a.textContent='notes →'; a.addEventListener('click',function(ev){ ev.stopPropagation(); }); e.appendChild(a); }
+      else { var m=document.createElement('span'); m.className='mm-missing'; m.textContent='not in notes yet'; e.appendChild(m); }
+    }
+    if(n.kids.length) e.addEventListener('click',function(){ n.open=!n.open; render(); });
+    stage.appendChild(e); n.el=e; return e;
+  }
+  function hideAll(n){ if(n.el) n.el.style.display='none'; n.kids.forEach(hideAll); }
+  function render(){
+    hideAll(root); var y=0, links=[];
+    function lay(n,x){
+      var e=el(n); e.style.display=''; if(n.tog) n.tog.textContent=n.open?'−':'+';
+      e.classList.toggle('hit', !!query && n.t.toLowerCase().indexOf(query)>=0);
+      var h=e.offsetHeight, w=e.offsetWidth;
+      n.x=x; n.w=w; n.h=h;
+      if(n.open && n.kids.length){
+        var y0=y; n.kids.forEach(function(k){ lay(k,x+COLW[n.d]); links.push([n,k]); });
+        var mid=(y0+y-GAP)/2; n.y=mid-h/2;
+        if(n.y<y0){ var sh=y0-n.y; shift(n,sh); n.y=y0; y+=sh; }
+        if(n.y+h+GAP>y) y=n.y+h+GAP;
+      } else { n.y=y; y+=h+GAP; }
+    }
+    function shift(n,dy){ n.kids.forEach(function(k){ if(k.el && k.el.style.display!=='none'){ k.y+=dy; shift(k,dy);} }); }
+    lay(root,10);
+    var W=0;
+    (function place(n){ if(!n.el||n.el.style.display==='none') return; n.el.style.left=n.x+'px'; n.el.style.top=(n.y+10)+'px'; W=Math.max(W,n.x+n.w); if(n.open) n.kids.forEach(place); })(root);
+    var H=y+20; W+=20;
+    stage.style.width=W+'px'; stage.style.height=H+'px'; stage.style.transform='scale('+zoom+')';
+    svg.setAttribute('width',W); svg.setAttribute('height',H);
+    var p='';
+    links.forEach(function(l){ var a=l[0], b=l[1]; var x1=a.x+a.w, y1=a.y+10+a.h/2, x2=b.x, y2=b.y+10+b.h/2, mx=(x1+x2)/2;
+      p+='<path d="M'+x1+','+y1+' C'+mx+','+y1+' '+mx+','+y2+' '+x2+','+y2+'" style="fill:none;stroke:'+(b.c||'var(--module)')+';stroke-width:'+(b.d===1?2.4:1.5)+';opacity:.75"/>'; });
+    svg.innerHTML=p;
+    wrapSize(W,H);
+  }
+  var spacer=document.createElement('div'); spacer.style.cssText='width:1px;height:1px;'; scroll.appendChild(spacer);
+  function wrapSize(W,H){ spacer.style.width=(W*zoom)+'px'; spacer.style.height='0px'; stage.style.marginBottom=(H*zoom-H)+'px'; stage.style.marginRight=(W*zoom-W)+'px'; }
+  function setAll(n,v){ if(n.d>0) n.open=v; n.kids.forEach(function(k){ setAll(k,v); }); }
+  document.getElementById('mmExpand').addEventListener('click',function(){ setAll(root,true); render(); });
+  document.getElementById('mmCollapse').addEventListener('click',function(){ setAll(root,false); render(); scroll.scrollLeft=0; });
+  document.getElementById('mmZoomIn').addEventListener('click',function(){ zoom=Math.min(1.6,zoom+0.15); render(); });
+  document.getElementById('mmZoomOut').addEventListener('click',function(){ zoom=Math.max(0.5,zoom-0.15); render(); });
+  var first=null;
+  document.getElementById('mmSearch').addEventListener('input',function(){
+    query=this.value.trim().toLowerCase(); first=null;
+    setAll(root,false);
+    if(query){ (function walk(n,path){ var hit=n.t.toLowerCase().indexOf(query)>=0; if(hit){ path.forEach(function(p){ p.open=true; }); if(!first) first=n; } n.kids.forEach(function(k){ walk(k,path.concat([n])); }); })(root,[]); }
+    render();
+    if(first && first.el){ scroll.scrollTo ? scroll.scrollTo({left:Math.max(0,(first.x-40)*zoom),top:Math.max(0,(first.y-60)*zoom),behavior:'smooth'}) : (scroll.scrollLeft=first.x*zoom); }
+  });
+  render();
+  window.addEventListener('resize',render);
+})();
+</script>
+
+</body>
+</html>
