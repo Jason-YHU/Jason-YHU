@@ -2707,13 +2707,18 @@ h400000v40h-400000z'/></svg></span></span></span><span class="vlist-s">​</span
     });
   }
   function setOpen(v){ if(tw && tw.open!==v){ skip++; tw.open=v; } }
-  function onScroll(){
-    var y=window.pageYOffset;
+  function scrollY(e){
+    var t=e && e.target, y=window.pageYOffset||document.documentElement.scrollTop||document.body.scrollTop||0;
+    if(t && t.nodeType===1 && t!==document.documentElement && t!==document.body && t.scrollHeight>t.clientHeight*2 && !hdr.contains(t)) y=Math.max(y,t.scrollTop);
+    return y;
+  }
+  function onScroll(e){
+    var y=scrollY(e);
     if(!compact && y>220){ compact=true; hdr.classList.add('compact'); setOpen(false); openedAt=null; }
     else if(compact && y<20){ compact=false; hdr.classList.remove('compact'); setOpen(pref); openedAt=null; }
     else if(compact && openedAt!==null && Math.abs(y-openedAt)>150){ setOpen(false); openedAt=null; }
   }
-  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  document.addEventListener('scroll',onScroll,{passive:true,capture:true}); window.addEventListener('resize',onScroll); onScroll();
   if(btn){
     btn.addEventListener('click',function(){ goTo(0); });
     function toggle(){ btn.classList.toggle('show', window.pageYOffset>700); }
