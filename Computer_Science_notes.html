@@ -1543,36 +1543,38 @@ ENDFUNCTION</pre>
     goTo(t.getBoundingClientRect().top + window.pageYOffset - offset() - 8);
     try{ history.replaceState(null,'','#'+id); }catch(err){}
   });
-  var tw=document.getElementById('tocwrap'), auto=false, pref=true;
+  var tw=document.getElementById('tocwrap'), pref=true, skip=0, openedAt=null, goingTop=false;
   if(tw){
-    try{ if(localStorage.getItem('tocOpenCS')==='0'){ pref=false; tw.open=false; } }catch(e){}
+    try{ if(localStorage.getItem('tocOpenCS')==='0') pref=false; }catch(e){}
+    if(!pref){ skip++; tw.open=false; }
     tw.addEventListener('toggle',function(){
-      if(auto) return;
-      if(hdr && hdr.classList.contains('compact')) return;
-      pref=tw.open;
-      try{ localStorage.setItem('tocOpenCS', tw.open?'1':'0'); }catch(e){}
+      if(skip>0){ skip--; return; }
+      if(hdr && hdr.classList.contains('compact')){ openedAt = tw.open ? window.pageYOffset : null; return; }
+      pref=tw.open; try{ localStorage.setItem('tocOpenCS', pref?'1':'0'); }catch(e){}
     });
   }
-  function setOpen(v){ if(!tw || tw.open===v) return; auto=true; tw.open=v; setTimeout(function(){ auto=false; },0); }
-  // Auto-collapse: heading and topic bar fold away once you scroll into the notes,
+  function setOpen(v){ if(tw && tw.open!==v){ skip++; tw.open=v; } }
+  // Auto-collapse: heading and topic bar fold away once you scroll into the notes (same as the physics page),
   // and come back when you return to the top. The Topics button still works while folded.
   function compact(on){
     if(!hdr || hdr.classList.contains('compact')===on) return;
-    hdr.classList.toggle('compact', on);
+    hdr.classList.toggle('compact', on); openedAt=null;
     setOpen(on ? false : pref);
   }
-  var goingTop=false;
   function onScroll(){
     var y=window.pageYOffset;
-    if(goingTop){ if(y<8){ goingTop=false; compact(false); setOpen(true); } return; }
-    if(y>160) compact(true); else if(y<8) compact(false);
+    if(goingTop){ if(y<20){ goingTop=false; compact(false); setOpen(true); } return; }
+    var c=hdr && hdr.classList.contains('compact');
+    if(!c && y>220) compact(true);
+    else if(c && y<20) compact(false);
+    else if(c && openedAt!==null && Math.abs(y-openedAt)>150){ setOpen(false); openedAt=null; }
   }
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   if(tw) tw.querySelector('nav.toc').addEventListener('click',function(){
     if(hdr && hdr.classList.contains('compact')) setOpen(false);
   });
   if(btn){
-    btn.addEventListener('click',function(){ if(window.pageYOffset<8){ compact(false); setOpen(true); return; } goingTop=true; goTo(0); });
+    btn.addEventListener('click',function(){ if(window.pageYOffset<20){ compact(false); setOpen(true); return; } goingTop=true; goTo(0); });
     function toggle(){ btn.classList.toggle('show', window.pageYOffset>700); }
     window.addEventListener('scroll',toggle,{passive:true}); toggle();
   }
