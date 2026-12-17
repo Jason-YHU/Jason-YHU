@@ -69,7 +69,8 @@ h1.topicnum{font-size:20pt; color:var(--module); margin:6px 0 4px;}
 .mm-node.d0{white-space:nowrap; max-width:none!important; font-size:12pt; font-weight:700; background:var(--module); color:var(--bg); border-color:var(--module);}
 .mm-node.d1{font-weight:700; background:var(--c); color:#fff; border-color:var(--c);}
 .mm-node.d2{font-weight:600;}
-.mm-node.d3{font-size:9.5pt; border-style:dashed; cursor:default; border-width:1px;}
+.mm-node.d3{font-size:9.5pt; font-weight:600;}
+.mm-node.leaf{font-size:9.5pt; font-weight:400; border-style:dashed; cursor:default; border-width:1px;}
 .mm-node .mm-tog{display:inline-block; min-width:1.1em; text-align:center; margin-left:6px; font-weight:700; opacity:.85;}
 .mm-node .mm-go{display:inline-block; margin-left:6px; font-size:9pt; font-weight:700; text-decoration:none; color:var(--c); border:1px solid var(--c); border-radius:6px; padding:0 5px;}
 .mm-node .mm-missing{display:inline-block; margin-left:6px; font-size:8.5pt; font-weight:600; color:var(--warn-ink);}
@@ -84,7 +85,7 @@ h1.topicnum{font-size:20pt; color:var(--module); margin:6px 0 4px;}
 <main id="mindmap">
   <nav class="mm-top"><a href="index.html">← Home</a><a href="Computer_Science_notes.html">Computer Science notes →</a></nav>
   <h1 class="topicnum">Computer Science Mind Map</h1>
-  <div class="topicsub">All of A Level 9618 (topics 13–20). Tap a topic to open it, tap a subtopic to see its key points, and tap <strong>notes →</strong> to open that section of your notes. ★ = high-yield.</div>
+  <div class="topicsub">Every point you need for A Level 9618 (topics 13–20) in one map. Tap a topic, then a subtopic, then an area to open its points, and tap <strong>notes →</strong> to open that section of your notes. ★ = high-yield.</div>
   <div class="mm-bar">
     <button type="button" id="mmExpand">Open all</button>
     <button type="button" id="mmCollapse">Close all</button>
@@ -100,46 +101,115 @@ h1.topicnum{font-size:20pt; color:var(--module); margin:6px 0 4px;}
 (function(){
   var C=['#3b6ea5','#2e8b74','#b5652b','#7a5bb0','#b0435a','#2f8a9e','#8a7a2a','#5a6f86'];
   var T=[
-   {t:'13 Data Representation',k:[
-     {t:'13.1 User-defined data types',id:'topic13-1',k:['Non-composite: enumerated, pointer','Composite: record, set, class/object','TYPE TSeason = (Spring, Summer, …)','Pointer: TYPE TPtr = ^INTEGER; ^ dereferences, @ gives address','Choose a type to suit the problem and justify it'],hy:1},
-     {t:'13.2 File organisation & access',id:'topic13-2',k:['Serial: records in order of arrival','Sequential: ordered by key field','Random: address from a hashing algorithm','Direct access vs sequential access','Collisions: overflow area / next free slot','Choose organisation for a given use'],hy:1},
-     {t:'13.3 Floating-point numbers',id:'topic13-3',k:['Mantissa × 2^exponent, two\'s complement','Normalise: first two bits differ (01… or 10…)','More mantissa bits → precision, more exponent bits → range','Binary ↔ denary conversion','Rounding errors, overflow, underflow'],hy:1}]},
-   {t:'14 Communication & Internet',k:[
-     {t:'14.1 Protocols',id:'topic14-1',k:['Protocol = agreed set of rules','TCP/IP: Application, Transport, Internet, Link','Data passes down the stack to send, up to receive','HTTP, FTP, SMTP (push), POP3/IMAP (pull)','BitTorrent: peers, swarm, seed, leech, tracker'],hy:1},
-     {t:'14.2 Circuit & packet switching',id:'topic14-2',k:['Circuit: dedicated path for whole connection','Packet: independent packets, own routes, reassembled','Header: source/dest IP, hop no., seq. no., checksum','Router uses routing table, picks next hop','Hop number stops lost packets looping'],hy:1}]},
-   {t:'15 Hardware & Virtual Machines',k:[
-     {t:'15.1 Processors & VMs',id:'topic15-1',k:['RISC vs CISC','Pipelining: fetch/decode/execute overlap','Interrupts in a pipeline','SISD, SIMD, MISD, MIMD','Massively parallel computers','Virtual machines: benefits & limitations'],hy:1},
-     {t:'15.2 Boolean algebra & logic',id:'topic15-2',k:['Boolean laws, De Morgan\'s','Simplify expressions','Half adder & full adder','SR and JK flip-flops','Karnaugh maps (K-maps)'],hy:1}]},
-   {t:'16 System Software',k:[
-     {t:'16.1 Purposes of an OS',id:'topic16-1',k:['Maximise resource use, hide hardware complexity','Process states: ready, running, blocked','Scheduling: FCFS, round robin, SJF, SRTF','Interrupt handling, PCB','Paging, segmentation, virtual memory','Disk thrashing, page replacement'],hy:1},
-     {t:'16.2 Translation software',id:'topic16-2',k:['Interpreter vs compiler','Stages: lexical, syntax, code gen, optimisation','BNF and syntax diagrams','Reverse Polish Notation (RPN)','Evaluate RPN with a stack'],hy:1}]},
-   {t:'17 Security',k:[
-     {t:'17.1 Encryption & digital certificates',k:['Symmetric vs asymmetric encryption','Public key & private key','Quantum cryptography','SSL / TLS: handshake, uses','Digital signatures & digital certificates','Certificate authority (CA)'],hy:1}]},
-   {t:'18 Artificial Intelligence',k:[
-     {t:'18.1 AI',id:'topic18-1',k:['Graphs: Dijkstra\'s and A* algorithms','ML: supervised, unsupervised, reinforcement','Deep learning & artificial neural networks','Back propagation of errors','Regression','ML vs deep learning'],hy:1}]},
-   {t:'19 Computational Thinking',k:[
-     {t:'19.1 Algorithms',id:'topic19-1',k:['Linear & binary search','Insertion & bubble sort','ADTs: stack, queue, linked list, binary tree','Graphs, dictionaries','Big O notation','Implement ADTs from others'],hy:1},
-     {t:'19.2 Recursion',id:'topic19-2',k:['Base case + general case','Winding & unwinding','Compiler uses a stack','Trace recursive algorithms','Recursion vs iteration'],hy:1}]},
-   {t:'20 Further Programming',k:[
-     {t:'20.1 Programming paradigms',k:['Low-level: addressing modes','Imperative (procedural)','OOP: classes, objects, inheritance, polymorphism, encapsulation','Declarative: facts, rules, goals (Prolog)'],hy:1},
-     {t:'20.2 File processing & exceptions',k:['Serial, sequential and random files','OPENFILE, READ, WRITE, SEEK, GETRECORD, PUTRECORD','Exception handling: TRY…EXCEPT','Why exceptions are needed'],hy:0}]}
+  {t:'13 Data Representation',k:[
+    {t:'13.1 User-defined data types',id:'topic13-1',hy:1,k:[
+      {t:'Why user-defined types',k:['Built from primitive types to suit the problem','Make code clearer and stop invalid values','Non-composite: defined without other types (enumerated, pointer)','Composite: built from other types (set, record, class/object)']},
+      {t:'Enumerated',h:'Enumerated types',k:['An ordered list of named values','TYPE TSeason = (Spring, Summer, Autumn, Winter)','Values are not strings: no quotation marks','Ordered, so can compare: Summer > Spring']},
+      {t:'Pointer',h:'Pointer data type',k:['Stores the memory address of another variable','TYPE TIntPtr = ^INTEGER','Var^ = dereference (value at address)','@Var = address of a variable','Used for linked lists and dynamic structures']},
+      {t:'Set',h:'Sets',k:['Unordered collection of unique values','TYPE SLetter = SET OF CHAR','DECLARE vowel (\'a\',\'e\',\'i\',\'o\',\'u\') : SLetter','Operations: union, intersection, difference, membership (IN)']},
+      {t:'Record',h:'Records',k:['Groups related fields of different types','TYPE … DECLARE field : type … ENDTYPE','Access fields with dot notation: Student.Name','Arrays of records hold many items']},
+      {t:'Class / object',k:['Composite type with attributes and methods (see 20.1 OOP)']}]},
+    {t:'13.2 File organisation & access',id:'topic13-2',hy:1,k:[
+      {t:'Organisation (how stored)',h:'File organisation — how records are stored',k:['Serial: in order of arrival, new records appended','Sequential: in order of a key field','Random: position found by hashing the key']},
+      {t:'Access (how retrieved)',h:'File access — how records are retrieved',k:['Sequential access: read from the start one by one','Direct access: go straight to a record (via index or hash)','Serial/sequential files → sequential access','Sequential files can have an index for direct access','Random files → direct access via hashing']},
+      {t:'Hashing',k:['Hashing algorithm turns key into an address','e.g. address = key MOD number of slots','Collision: two keys give same address','Fix: next free slot (open/linear probing) or overflow area','Searching must follow the same collision rule']},
+      {t:'Choosing a method',k:['Serial: small files, logs, transaction files','Sequential: batch processing of most records, e.g. payroll','Random: fast lookup of single records, e.g. stock lookup']}]},
+    {t:'13.3 Floating-point numbers',id:'topic13-3',hy:1,k:[
+      {t:'Format',k:['Number = mantissa × 2^exponent','Mantissa and exponent both two\'s complement','Binary point after the first (sign) bit of mantissa']},
+      {t:'Binary → denary',h:'Binary → Decimal',k:['Work out exponent value','Move binary point right (+) or left (−) by exponent','Convert, remembering negative mantissa']},
+      {t:'Denary → binary',h:'Decimal → Binary',k:['Convert to fixed-point binary','Normalise and work out exponent','Pad mantissa / exponent to given bits']},
+      {t:'Normalisation',h:'Normalisation',k:['Positive: starts 0.1…   Negative: starts 1.0…','Maximises precision for given bits','Unique representation for each number','Shift mantissa, adjust exponent to compensate']},
+      {t:'Precision vs range',h:'Precision versus Range',k:['More mantissa bits → more precision','More exponent bits → bigger range','Fixed total bits: trade-off between them']},
+      {t:'Errors',k:['Rounding errors: some values (e.g. 0.1) can\'t be exact','Overflow: number too big for exponent','Underflow: number too small (too close to 0)']}]}]},
+  {t:'14 Communication & Internet',k:[
+    {t:'14.1 Protocols',id:'topic14-1',hy:1,k:[
+      {t:'Protocol',k:['Set of rules for successful communication','Agreed by sender and receiver','e.g. parity: both agree even or odd']},
+      {t:'TCP/IP stack',h:'The TCP/IP protocol suite',k:['4 Application: HTTP, FTP, SMTP, POP3, IMAP','3 Transport: TCP: packets, sequence, acks, resend','2 Internet: IP addresses, routing','1 Link: frames, MAC addresses, hardware (Ethernet)','Sending: down the stack; receiving: up','Encapsulation: each layer adds/removes its header']},
+      {t:'Application protocols',h:'Application-layer protocols',k:['HTTP(S): web pages, client–server','FTP: file transfer, anonymous FTP, commands, FTP server','SMTP: sending email, push protocol, MIME for attachments','POP3: receive email, pull, deletes from server','IMAP: receive email, pull, keeps on server, syncs devices']},
+      {t:'Requesting a web page',h:'Requesting a web page (HTTP in action)',k:['URL typed into browser','DNS lookup gives IP address','HTTP request → TCP packets → server','Server acknowledges, connection established','HTML sent back, browser displays']},
+      {t:'BitTorrent',h:'BitTorrent',k:['Peer-to-peer file sharing','Torrent file (metadata), file split into pieces','Tracker: server holding data on peers','Swarm, seed, leech, lurker','Share ratio = upload ÷ download (>1 good)']}]},
+    {t:'14.2 Circuit & packet switching',id:'topic14-2',hy:1,k:[
+      {t:'Circuit switching',h:'Circuit switching',k:['Dedicated circuit for whole connection','Establish → transfer → terminate','+ full bandwidth, in order, good for real-time','− idle circuit wasted, no rerouting, slow setup','Uses: PSTN, private phone/data networks']},
+      {t:'Packet switching',h:'Packet switching',k:['Message split into packets, sent independently','Each packet takes its own route','Reassembled in order at destination','+ no tied line, reroutes round faults, cheaper','− complex, lost packets resent, reassembly delay, poor for real-time']},
+      {t:'Packet',h:'Packet structure',k:['Header, payload, trailer','Header: source & destination IP, hop number, length, no. of packets, sequence no., checksum']},
+      {t:'Routers & routing',h:'Routing tables',k:['Router forwards packet to next hop using routing table','Routing table: hops, next router MAC, metrics, destination, gateway, netmask, interface','Hop number −1 at each router; deleted at 0','Checksum mismatch → resend request']}]}]},
+  {t:'15 Hardware & Virtual Machines',k:[
+    {t:'15.1 Processors & VMs',id:'topic15-1',hy:1,k:[
+      {t:'RISC vs CISC',h:'RISC versus CISC',k:['RISC: few simple instructions, one cycle each','RISC: more registers, fixed-length instructions, hardwired, suits pipelining','CISC: many complex instructions, multi-cycle','CISC: fewer lines of code, microprogrammed, more work for hardware']},
+      {t:'Pipelining',h:'Pipelining',k:['Stages: fetch, decode, operand fetch, execute, write back','Next instruction starts before last finishes','Instruction-level parallelism','Draw pipeline diagram: stage vs clock cycle']},
+      {t:'Interrupts in a pipeline',h:'Interrupts in a pipeline',k:['Erase instructions in pipeline then handle interrupt','Or let current ones finish, save state']},
+      {t:'Architectures',h:'The four basic computer architectures',k:['SISD: one processor, one data stream','SIMD: same instruction on many data (graphics, arrays)','MISD: many instructions, one data (rare)','MIMD: many processors, own data (multicore)']},
+      {t:'Massively parallel',h:'Parallel processing &amp; massively parallel computers',k:['Very many processors working together','Network infrastructure links them','Program must be written to split the task']},
+      {t:'Virtual machines',h:'Virtual machines',k:['Software emulation of a computer','Host OS, hypervisor, guest OS','+ run several OSs, test safely, old software','− slower, can\'t access hardware directly, costly to set up']}]},
+    {t:'15.2 Boolean algebra & logic',id:'topic15-2',hy:1,k:[
+      {t:'Boolean algebra',h:'Boolean laws',k:['Identity, null, idempotent, inverse laws','Commutative, associative, distributive','Absorption','De Morgan\'s: NOT(A.B) = Ā + B̄; NOT(A+B) = Ā.B̄','Simplify expressions step by step']},
+      {t:'Adders',k:['Half adder: XOR = sum, AND = carry','Full adder: two half adders + OR, includes carry in','Chain full adders for multi-bit']},
+      {t:'Flip-flops',h:'Flip-flops',k:['Store one bit (sequential circuit)','SR: Set/Reset, S=R=1 invalid (NOR)','JK: fixes SR, J=K=1 toggles, uses clock','Truth/state tables, built from NAND or NOR']},
+      {t:'Karnaugh maps',h:'Karnaugh maps (K-maps)',k:['Gray code ordering of rows/columns','Group 1s in powers of 2 (1, 2, 4, 8)','Groups as large as possible, can wrap round','Each group → one product term']}]}]},
+  {t:'16 System Software',k:[
+    {t:'16.1 Purposes of an OS',id:'topic16-1',hy:1,k:[
+      {t:'Purpose',h:'Hiding the complexity of the hardware',k:['Maximise use of resources','Hide hardware complexity from user (interface)','Provide services for programs']},
+      {t:'Processes',h:'Process states',k:['Program vs process (program being run)','States: ready, running, blocked','Transitions: ready → running (scheduler), running → blocked (waits for I/O)','Process control block (PCB): ID, state, registers, priority…','Multitasking via time slicing, interrupts']},
+      {t:'Scheduling',h:'Scheduling routines',k:['Low-level scheduler: picks next ready process','FCFS (first come first served)','Round robin: fixed time slice','Shortest job first (SJF)','Shortest remaining time first (SRTF), pre-emptive','Pre-emptive vs non-pre-emptive','Draw Gantt charts, average wait times']},
+      {t:'Memory management',h:'Memory management',k:['Paging: fixed-size pages ↔ frames, page table','Segmentation: variable-size logical segments','Virtual memory: disk used as extra RAM','Page replacement: FIFO, LRU…','Disk thrashing: constant swapping slows system']}]},
+    {t:'16.2 Translation software',id:'topic16-2',hy:1,k:[
+      {t:'Compiler stages',k:['Lexical analysis: tokens, remove whitespace/comments, symbol table','Syntax analysis: parse against grammar, errors','Code generation: object code','Optimisation: faster / smaller code']},
+      {t:'Grammar',h:'Backus-Naur Form (BNF)',k:['BNF: ::= means "is defined as", | means "or"','Recursive definitions','Syntax diagrams show same rules graphically']},
+      {t:'Reverse Polish Notation',h:'Reverse Polish Notation (RPN)',k:['Operator after operands: A B +','No brackets needed','Convert infix ↔ RPN, expression trees','Evaluate with a stack: push operands, pop 2 on operator']}]}]},
+  {t:'17 Security',k:[
+    {t:'17.1 Encryption & certificates',hy:1,k:[
+      {t:'Encryption',k:['Plaintext → ciphertext with a key','Symmetric: same key both ways, key distribution problem','Asymmetric: public key encrypts, private key decrypts','Quantum cryptography: photon polarisation, eavesdropping detected']},
+      {t:'SSL / TLS',k:['Secure connection between client and server','Handshake: agree cipher, exchange keys, check certificate','Uses: HTTPS, online banking, email']},
+      {t:'Digital signatures',k:['Hash the message → digest','Encrypt digest with sender\'s private key','Receiver decrypts with public key, compares hashes','Proves sender and integrity']},
+      {t:'Digital certificates',k:['Issued by a certificate authority (CA)','Contains owner\'s public key and identity','Proves a public key is genuine']}]}]},
+  {t:'18 Artificial Intelligence',k:[
+    {t:'18.1 AI',id:'topic18-1',hy:1,k:[
+      {t:'AI, ML, DL',h:'AI, machine learning and deep learning',k:['AI ⊃ machine learning ⊃ deep learning','Narrow, general, strong AI','Labelled vs unlabelled data']},
+      {t:'Types of ML',h:'Types of machine learning',k:['Supervised: labelled data, regression & classification','Unsupervised: patterns in unlabelled data, clustering','Reinforcement: reward / punishment, trial and error','Semi-supervised: small labelled + large unlabelled']},
+      {t:'Deep learning',h:'Machine learning vs deep learning',k:['Artificial neural network: input, hidden, output layers','Needs lots of data, learns its own features','"Black box": decisions hard to explain','Uses: photo enhancement, colourising, chatbots']},
+      {t:'Back propagation',h:'Back propagation of errors',k:['Weights start random','Output compared with expected → error','Error fed back, weights adjusted (calculus: gradient)','Iterate until error acceptable','Static vs recurrent']},
+      {t:'Regression',h:'Regression',k:['Learns relationship between independent and dependent variables','Predicts outcomes from new inputs']},
+      {t:'Graphs: Dijkstra & A*',k:['Graph: nodes + weighted edges','Dijkstra: shortest path, expand smallest total distance','A*: adds heuristic, explores fewer nodes']}]}]},
+  {t:'19 Computational Thinking',k:[
+    {t:'19.1 Algorithms',id:'topic19-1',hy:1,k:[
+      {t:'Searching',h:'Linear search',k:['Linear: check each item, any order, O(n)','Binary: sorted list, halve each time, O(log n)','Conditions for binary search']},
+      {t:'Sorting',k:['Bubble sort: swap adjacent, passes, O(n²)','Insertion sort: insert into sorted part, O(n²)','Performance depends on initial order']},
+      {t:'ADTs',h:'Queues',k:['Stack: LIFO, push/pop, top pointer','Queue: FIFO, enqueue/dequeue, circular queue','Linked list: nodes with data + pointer, free list','Binary tree: left < root < right, traversal','Graph and dictionary','Implement one ADT from another / from arrays']},
+      {t:'Big O',h:'Big O notation',k:['Describes time/space growth with n','O(1), O(log n), O(n), O(n²), O(2ⁿ)','Compare algorithms']}]},
+    {t:'19.2 Recursion',id:'topic19-2',hy:1,k:[
+      {t:'Essentials',k:['Function calls itself','Base case stops recursion','General case moves towards base case']},
+      {t:'How it runs',h:'Winding and unwinding',k:['Winding: calls pushed on the stack','Unwinding: return values passed back','Compiler uses stack frames: return address, local variables, parameters','Too deep → stack overflow']},
+      {t:'Use',h:'When to use recursion',k:['Trace recursive algorithms','Elegant for trees, divide and conquer','Iteration uses less memory']}]}]},
+  {t:'20 Further Programming',k:[
+    {t:'20.1 Programming paradigms',hy:1,k:[
+      {t:'Low-level',k:['Assembly language','Addressing modes: immediate, direct, indirect, indexed, relative']},
+      {t:'Imperative',k:['Sequence of statements changing state','Procedural: procedures & functions']},
+      {t:'Object-oriented',k:['Class, object, attributes, methods','Encapsulation: private attributes, getters/setters','Inheritance: subclass extends superclass','Polymorphism: overriding methods','Constructors, containment/aggregation']},
+      {t:'Declarative',k:['Facts, rules, goals (Prolog)','Say what, not how','Write and query a knowledge base']}]},
+    {t:'20.2 Files & exceptions',k:[
+      {t:'File processing',k:['Serial, sequential and random files','OPENFILE … FOR READ / WRITE / APPEND / RANDOM','SEEK, GETRECORD, PUTRECORD','Add, delete, change records']},
+      {t:'Exception handling',k:['Exception: unexpected event at run time','e.g. file not found, divide by zero, wrong type','TRY … EXCEPT … ENDTRY','Stops program crashing']}]}]}
   ];
+  function slug(h){ return h.toLowerCase().replace(/&amp;/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
   var root={t:'9618 A Level',k:T,open:true,d:0};
-  (function prep(n,d,c){ n.d=d; n.c=c; n.open=!!n.open; n.kids=(n.k||[]).map(function(x,i){ if(typeof x==='string') x={t:x}; return prep(x,d+1,d===0?C[i%C.length]:c); }); return n; })(root,0,null);
+  (function prep(n,d,c){ n.d=d; n.c=c; n.open=!!n.open; n.kids=(n.k||[]).map(function(x,i){ if(typeof x==='string') x={t:x}; if(d===2 && n.id) x.sec=n.id; return prep(x,d+1,d===0?C[i%C.length]:c); }); return n; })(root,0,null);
   var stage=document.getElementById('mmStage'), svg=document.getElementById('mmLinks'), scroll=document.getElementById('mmScroll');
   if(!stage) return;
-  var COLW=[160,230,250,270], GAP=10, zoom=1, query='';
+  var COLW=[160,230,230,200,290], GAP=10, zoom=1, query='';
   function el(n){
     if(n.el) return n.el;
     var e=document.createElement('div'); e.className='mm-node d'+n.d+(n.hy&&n.d===2?' hy':''); if(n.c) e.style.setProperty('--c',n.c);
-    e.style.maxWidth=(COLW[n.d]-30)+'px';
+    e.style.maxWidth=(COLW[Math.min(n.d,COLW.length-1)]-30)+'px'; if(!n.kids.length) e.classList.add('leaf');
     var s=document.createElement('span'); s.textContent=n.t; e.appendChild(s);
     if(n.kids.length){ n.tog=document.createElement('span'); n.tog.className='mm-tog'; e.appendChild(n.tog); }
+    if(n.d===3 && n.h && n.sec){ var a3=document.createElement('a'); a3.className='mm-go'; a3.href='Computer_Science_notes.html#'+n.sec+'-'+slug(n.h); a3.textContent='notes →'; a3.addEventListener('click',function(ev){ ev.stopPropagation(); }); e.appendChild(a3); }
     if(n.d===2){
       if(n.id){ var a=document.createElement('a'); a.className='mm-go'; a.href='Computer_Science_notes.html#'+n.id; a.textContent='notes →'; a.addEventListener('click',function(ev){ ev.stopPropagation(); }); e.appendChild(a); }
       else { var m=document.createElement('span'); m.className='mm-missing'; m.textContent='not in notes yet'; e.appendChild(m); }
     }
-    if(n.kids.length) e.addEventListener('click',function(){ n.open=!n.open; render(); });
+    if(n.kids.length) e.addEventListener('click',function(){ n.open=!n.open; render();
+      if(n.open && n.d>0){ var L=Math.max(0,(n.x-20)*zoom), Tp=Math.max(0,(n.y+10)*zoom - scroll.clientHeight/3);
+        try{ scroll.scrollTo({left:L, top:Tp, behavior:'smooth'}); }catch(err){ scroll.scrollLeft=L; scroll.scrollTop=Tp; } } });
     stage.appendChild(e); n.el=e; return e;
   }
   function hideAll(n){ if(n.el) n.el.style.display='none'; n.kids.forEach(hideAll); }
@@ -151,7 +221,7 @@ h1.topicnum{font-size:20pt; color:var(--module); margin:6px 0 4px;}
       var h=e.offsetHeight, w=e.offsetWidth;
       n.x=x; n.w=w; n.h=h;
       if(n.open && n.kids.length){
-        var y0=y; n.kids.forEach(function(k){ lay(k,x+COLW[n.d]); links.push([n,k]); });
+        var y0=y; n.kids.forEach(function(k){ lay(k,x+COLW[Math.min(n.d,COLW.length-1)]); links.push([n,k]); });
         var mid=(y0+y-GAP)/2; n.y=mid-h/2;
         if(n.y<y0){ var sh=y0-n.y; shift(n,sh); n.y=y0; y+=sh; }
         if(n.y+h+GAP>y) y=n.y+h+GAP;
